@@ -1,0 +1,338 @@
+{
+  "project": "Вариант 18 — офисный этаж",
+  "floor": 13,
+  "units": "mm",
+  "scale": "1:100",
+  "formula": {
+    "N_max": "floor(area_m2 / area_per_workplace_m2)",
+    "RM": "floor(N_max / workplaces_per_group)"
+  },
+  "workplace_rules": {
+    "area_per_workplace_m2": 4.5,
+    "workplaces_per_group": 2
+  },
+  "rooms": [
+    {
+      "id": "office_1",
+      "name": "Кабинет 1",
+      "kind": "room",
+      "is_workroom": true,
+      "rect_mm": [
+        0.0,
+        23500.0,
+        9000.0,
+        30000.0
+      ],
+      "size_m": [
+        9.0,
+        6.5
+      ],
+      "area_m2": 58.5,
+      "N_max": 13,
+      "RM": 6
+    },
+    {
+      "id": "office_2",
+      "name": "Кабинет 2",
+      "kind": "room",
+      "is_workroom": true,
+      "rect_mm": [
+        9000.0,
+        23500.0,
+        18000.0,
+        30000.0
+      ],
+      "size_m": [
+        9.0,
+        6.5
+      ],
+      "area_m2": 58.5,
+      "N_max": 13,
+      "RM": 6
+    },
+    {
+      "id": "office_3",
+      "name": "Кабинет 3",
+      "kind": "room",
+      "is_workroom": true,
+      "rect_mm": [
+        18000.0,
+        23500.0,
+        27000.0,
+        30000.0
+      ],
+      "size_m": [
+        9.0,
+        6.5
+      ],
+      "area_m2": 58.5,
+      "N_max": 13,
+      "RM": 6
+    },
+    {
+      "id": "office_4",
+      "name": "Кабинет 4",
+      "kind": "room",
+      "is_workroom": true,
+      "rect_mm": [
+        27000.0,
+        23500.0,
+        36000.0,
+        30000.0
+      ],
+      "size_m": [
+        9.0,
+        6.5
+      ],
+      "area_m2": 58.5,
+      "N_max": 13,
+      "RM": 6
+    },
+    {
+      "id": "office_5",
+      "name": "Кабинет 5",
+      "kind": "room",
+      "is_workroom": true,
+      "rect_mm": [
+        36000.0,
+        24500.0,
+        42000.0,
+        30000.0
+      ],
+      "size_m": [
+        6.0,
+        5.5
+      ],
+      "area_m2": 33.0,
+      "N_max": 7,
+      "RM": 3
+    },
+    {
+      "id": "office_8",
+      "name": "Кабинет 8",
+      "kind": "room",
+      "is_workroom": true,
+      "rect_mm": [
+        21000.0,
+        11500.0,
+        27000.0,
+        17000.0
+      ],
+      "size_m": [
+        6.0,
+        5.5
+      ],
+      "area_m2": 33.0,
+      "N_max": 7,
+      "RM": 3
+    },
+    {
+      "id": "office_7",
+      "name": "Кабинет 7",
+      "kind": "room",
+      "is_workroom": true,
+      "rect_mm": [
+        27000.0,
+        11500.0,
+        33000.0,
+        17000.0
+      ],
+      "size_m": [
+        6.0,
+        5.5
+      ],
+      "area_m2": 33.0,
+      "N_max": 7,
+      "RM": 3
+    },
+    {
+      "id": "office_6",
+      "name": "Кабинет 6",
+      "kind": "room",
+      "is_workroom": true,
+      "rect_mm": [
+        33000.0,
+        11500.0,
+        39000.0,
+        17000.0
+      ],
+      "size_m": [
+        6.0,
+        5.5
+      ],
+      "area_m2": 33.0,
+      "N_max": 7,
+      "RM": 3
+    },
+    {
+      "id": "toilet",
+      "name": "Туалет",
+      "kind": "service",
+      "is_workroom": false,
+      "rect_mm": [
+        39000.0,
+        11500.0,
+        42000.0,
+        15500.0
+      ],
+      "size_m": [
+        3.0,
+        4.0
+      ],
+      "area_m2": 12.0,
+      "N_max": 0,
+      "RM": 0
+    },
+    {
+      "id": "office_9",
+      "name": "Кабинет 9",
+      "kind": "room",
+      "is_workroom": true,
+      "rect_mm": [
+        0.0,
+        0.0,
+        8000.0,
+        8500.0
+      ],
+      "size_m": [
+        8.0,
+        8.5
+      ],
+      "area_m2": 68.0,
+      "N_max": 15,
+      "RM": 7
+    },
+    {
+      "id": "office_10",
+      "name": "Кабинет 10",
+      "kind": "room",
+      "is_workroom": true,
+      "rect_mm": [
+        0.0,
+        8500.0,
+        8000.0,
+        17000.0
+      ],
+      "size_m": [
+        8.0,
+        8.5
+      ],
+      "area_m2": 68.0,
+      "N_max": 15,
+      "RM": 7
+    },
+    {
+      "id": "corridor",
+      "name": "Коридор",
+      "kind": "corridor",
+      "is_workroom": false,
+      "rect_mm": [
+        0.0,
+        17000.0,
+        42000.0,
+        23500.0
+      ],
+      "size_m": [
+        42.0,
+        6.5
+      ],
+      "area_m2": 273.0,
+      "N_max": 0,
+      "RM": 0
+    },
+    {
+      "id": "hall",
+      "name": "Холл",
+      "kind": "hall",
+      "is_workroom": false,
+      "rect_mm": [
+        8000.0,
+        0.0,
+        21000.0,
+        17000.0
+      ],
+      "size_m": [
+        13.0,
+        17.0
+      ],
+      "area_m2": 221.0,
+      "N_max": 0,
+      "RM": 0
+    },
+    {
+      "id": "office5_niche",
+      "name": "Ниша кабинета 5",
+      "kind": "hall",
+      "is_workroom": false,
+      "rect_mm": [
+        36000.0,
+        23500.0,
+        42000.0,
+        24500.0
+      ],
+      "size_m": [
+        6.0,
+        1.0
+      ],
+      "area_m2": 6.0,
+      "N_max": 0,
+      "RM": 0
+    },
+    {
+      "id": "toilet_vestibule",
+      "name": "Тамбур туалета",
+      "kind": "service",
+      "is_workroom": false,
+      "rect_mm": [
+        39000.0,
+        15500.0,
+        42000.0,
+        17000.0
+      ],
+      "size_m": [
+        3.0,
+        1.5
+      ],
+      "area_m2": 4.5,
+      "N_max": 0,
+      "RM": 0
+    }
+  ],
+  "totals": {
+    "rooms_count": 15,
+    "workrooms_count": 10,
+    "total_area_m2": 1018.5,
+    "workroom_area_m2": 502.0,
+    "N_max_total": 110,
+    "RM_total": 50
+  },
+  "stair": {
+    "required_steps": 24,
+    "total_steps": 24,
+    "steps_per_flight": 12,
+    "actual_riser_mm": 145.8,
+    "actual_tread_mm": 300.0,
+    "direction": "vertical"
+  },
+  "elevator": {
+    "rect_mm": [
+      39000.0,
+      19000.0,
+      42000.0,
+      22000.0
+    ],
+    "door_side": "left",
+    "door_width_mm": 900.0
+  },
+  "metadata": {
+    "source": "Учебный чертёж типового офисного этажа (13-й этаж)",
+    "source_note": "Компоновка построена по шаблону плана; размеры помещений заданы из экспликации (a — ширина, h — глубина).",
+    "assumptions": [
+      "13-й этаж наибольший по площади, поэтому его габарит 42000 x 30000 мм определяет внешние границы здания.",
+      "Прямоугольники помещений заданы по осевым линиям стен.",
+      "Наружные стены 400 мм, внутренние перегородки 100 мм.",
+      "is_workroom=true только для рабочих кабинетов 1–10; санузел, коридор, холл и технические ниши не входят в расчёт РМ.",
+      "Коридор шириной 6,5 м: лифтовая шахта 3,0 x 3,0 м расположена в торце коридора у наружной стены; дверь кабинета 5 вынесена в свободную часть стены."
+    ]
+  }
+}

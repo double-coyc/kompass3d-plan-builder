@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kompas-plan-builder"
+version = "0.1.0"
+description = "Инструмент автоматической генерации архитектурных планов этажей (.cdw) в КОМПАС-3D по JSON-конфигурации"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+    { name = "double-coyc", email = "workdoublecoyc@gmail.com" }
+]
+keywords = ["kompas-3d", "cad", "architecture", "floor-plan", "automation", "cdw"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Scientific/Engineering :: Computer Aided Design (CAD)",
+]
+dependencies = [
+    "pywin32>=306; sys_platform == 'win32'",
+]
+
+[project.urls]
+Homepage = "https://github.com/double-coyc/kompass3d-plan-builder"
+Repository = "https://github.com/double-coyc/kompass3d-plan-builder.git"
+
+[project.scripts]
+kompas-plan-builder = "kompas_plan_builder.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["kompas_plan_builder*"]
