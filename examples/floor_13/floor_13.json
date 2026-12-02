@@ -1,0 +1,421 @@
+{
+  "schema_version": 1,
+  "project": "Вариант 18 — офисный этаж",
+  "floor": 13,
+  "units": "mm",
+  "scale": "1:100",
+  "floor_height": 3500,
+  "sheet": {
+    "format": "A2",
+    "orientation": "landscape"
+  },
+  "view": {
+    "x": null,
+    "y": null,
+    "title": "План 13 этажа",
+    "subtitle": "Масштаб 1:100"
+  },
+  "walls": {
+    "external": 400,
+    "partition": 100,
+    "door_width": 900
+  },
+  "workplace": {
+    "area_per_workplace_m2": 4.5,
+    "workplaces_per_group": 2
+  },
+  "dimensions": {
+    "overall": true,
+    "chain": true,
+    "overall_gap": 1500,
+    "chain_gap": 3300,
+    "text_height": 3.5
+  },
+  "rooms": [
+    {
+      "id": "office_1",
+      "name": "Кабинет 1",
+      "rect": [
+        0,
+        23500,
+        9000,
+        30000
+      ],
+      "is_workroom": true,
+      "kind": "room",
+      "label": [
+        "Кабинет 1"
+      ]
+    },
+    {
+      "id": "office_2",
+      "name": "Кабинет 2",
+      "rect": [
+        9000,
+        23500,
+        18000,
+        30000
+      ],
+      "is_workroom": true,
+      "kind": "room",
+      "label": [
+        "Кабинет 2"
+      ]
+    },
+    {
+      "id": "office_3",
+      "name": "Кабинет 3",
+      "rect": [
+        18000,
+        23500,
+        27000,
+        30000
+      ],
+      "is_workroom": true,
+      "kind": "room",
+      "label": [
+        "Кабинет 3"
+      ]
+    },
+    {
+      "id": "office_4",
+      "name": "Кабинет 4",
+      "rect": [
+        27000,
+        23500,
+        36000,
+        30000
+      ],
+      "is_workroom": true,
+      "kind": "room",
+      "label": [
+        "Кабинет 4"
+      ]
+    },
+    {
+      "id": "office_5",
+      "name": "Кабинет 5",
+      "rect": [
+        36000,
+        24500,
+        42000,
+        30000
+      ],
+      "is_workroom": true,
+      "kind": "room",
+      "label": [
+        "Кабинет 5"
+      ]
+    },
+    {
+      "id": "office_8",
+      "name": "Кабинет 8",
+      "rect": [
+        21000,
+        11500,
+        27000,
+        17000
+      ],
+      "is_workroom": true,
+      "kind": "room",
+      "label": [
+        "Кабинет 8"
+      ]
+    },
+    {
+      "id": "office_7",
+      "name": "Кабинет 7",
+      "rect": [
+        27000,
+        11500,
+        33000,
+        17000
+      ],
+      "is_workroom": true,
+      "kind": "room",
+      "label": [
+        "Кабинет 7"
+      ]
+    },
+    {
+      "id": "office_6",
+      "name": "Кабинет 6",
+      "rect": [
+        33000,
+        11500,
+        39000,
+        17000
+      ],
+      "is_workroom": true,
+      "kind": "room",
+      "label": [
+        "Кабинет 6"
+      ]
+    },
+    {
+      "id": "toilet",
+      "name": "Туалет",
+      "rect": [
+        39000,
+        11500,
+        42000,
+        15500
+      ],
+      "is_workroom": false,
+      "kind": "service",
+      "label": [
+        "Туалет"
+      ]
+    },
+    {
+      "id": "office_9",
+      "name": "Кабинет 9",
+      "rect": [
+        0,
+        0,
+        8000,
+        8500
+      ],
+      "is_workroom": true,
+      "kind": "room",
+      "label": [
+        "Кабинет 9"
+      ]
+    },
+    {
+      "id": "office_10",
+      "name": "Кабинет 10",
+      "rect": [
+        0,
+        8500,
+        8000,
+        17000
+      ],
+      "is_workroom": true,
+      "kind": "room",
+      "label": [
+        "Кабинет 10"
+      ]
+    },
+    {
+      "id": "corridor",
+      "name": "Коридор",
+      "rect": [
+        0,
+        17000,
+        42000,
+        23500
+      ],
+      "is_workroom": false,
+      "kind": "corridor",
+      "group": "corridor",
+      "show_area": false,
+      "label": [
+        "Коридор"
+      ],
+      "label_pos": [
+        20000,
+        18500
+      ]
+    },
+    {
+      "id": "hall",
+      "name": "Холл",
+      "rect": [
+        8000,
+        0,
+        21000,
+        17000
+      ],
+      "is_workroom": false,
+      "kind": "hall",
+      "group": "corridor",
+      "show_area": false,
+      "label": []
+    },
+    {
+      "id": "office5_niche",
+      "name": "Ниша кабинета 5",
+      "rect": [
+        36000,
+        23500,
+        42000,
+        24500
+      ],
+      "is_workroom": false,
+      "kind": "hall",
+      "group": "corridor",
+      "show_area": false,
+      "label": []
+    },
+    {
+      "id": "toilet_vestibule",
+      "name": "Тамбур туалета",
+      "rect": [
+        39000,
+        15500,
+        42000,
+        17000
+      ],
+      "is_workroom": false,
+      "kind": "service",
+      "group": "corridor",
+      "show_area": false,
+      "label": []
+    }
+  ],
+  "openings": [
+    {
+      "id": "d_office_1",
+      "wall": "h",
+      "coord": 23500,
+      "start": 4050,
+      "end": 4950,
+      "kind": "door",
+      "hinge": "start",
+      "side": "up"
+    },
+    {
+      "id": "d_office_2",
+      "wall": "h",
+      "coord": 23500,
+      "start": 13050,
+      "end": 13950,
+      "kind": "door",
+      "hinge": "start",
+      "side": "up"
+    },
+    {
+      "id": "d_office_3",
+      "wall": "h",
+      "coord": 23500,
+      "start": 22050,
+      "end": 22950,
+      "kind": "door",
+      "hinge": "start",
+      "side": "up"
+    },
+    {
+      "id": "d_office_4",
+      "wall": "h",
+      "coord": 23500,
+      "start": 31050,
+      "end": 31950,
+      "kind": "door",
+      "hinge": "start",
+      "side": "up"
+    },
+    {
+      "id": "d_office_5",
+      "wall": "h",
+      "coord": 24500,
+      "start": 37050,
+      "end": 37950,
+      "kind": "door",
+      "hinge": "start",
+      "side": "up"
+    },
+    {
+      "id": "d_office_6",
+      "wall": "h",
+      "coord": 17000,
+      "start": 35550,
+      "end": 36450,
+      "kind": "door",
+      "hinge": "start",
+      "side": "down"
+    },
+    {
+      "id": "d_office_7",
+      "wall": "h",
+      "coord": 17000,
+      "start": 29550,
+      "end": 30450,
+      "kind": "door",
+      "hinge": "start",
+      "side": "down"
+    },
+    {
+      "id": "d_office_8",
+      "wall": "h",
+      "coord": 17000,
+      "start": 23550,
+      "end": 24450,
+      "kind": "door",
+      "hinge": "start",
+      "side": "down"
+    },
+    {
+      "id": "d_toilet",
+      "wall": "h",
+      "coord": 15500,
+      "start": 40050,
+      "end": 40950,
+      "kind": "door",
+      "hinge": "start",
+      "side": "down"
+    },
+    {
+      "id": "d_office_9",
+      "wall": "v",
+      "coord": 8000,
+      "start": 3800,
+      "end": 4700,
+      "kind": "door",
+      "hinge": "start",
+      "side": "left"
+    },
+    {
+      "id": "d_office_10",
+      "wall": "v",
+      "coord": 8000,
+      "start": 12300,
+      "end": 13200,
+      "kind": "door",
+      "hinge": "start",
+      "side": "left"
+    }
+  ],
+  "stair_lift": {
+    "stair": {
+      "rect": [
+        15000,
+        0,
+        18000,
+        6000
+      ],
+      "direction": "vertical",
+      "flight_width": 1400,
+      "well": 100,
+      "landing_depth": 1200,
+      "riser_height": 150,
+      "tread_depth": 300,
+      "draw_arrows": true
+    },
+    "elevator": {
+      "rect": [
+        39000,
+        19000,
+        42000,
+        22000
+      ],
+      "door_side": "left",
+      "door_width": 900
+    }
+  },
+  "metadata": {
+    "source": "Учебный чертёж типового офисного этажа (13-й этаж)",
+    "source_note": "Компоновка построена по шаблону плана; размеры помещений заданы из экспликации (a — ширина, h — глубина).",
+    "assumptions": [
+      "13-й этаж наибольший по площади, поэтому его габарит 42000 x 30000 мм определяет внешние границы здания.",
+      "Прямоугольники помещений заданы по осевым линиям стен.",
+      "Наружные стены 400 мм, внутренние перегородки 100 мм.",
+      "is_workroom=true только для рабочих кабинетов 1–10; санузел, коридор, холл и технические ниши не входят в расчёт РМ.",
+      "Коридор шириной 6,5 м: лифтовая шахта 3,0 x 3,0 м расположена в торце коридора у наружной стены; дверь кабинета 5 вынесена в свободную часть стены."
+    ]
+  },
+  "labels": {
+    "show_area": true,
+    "show_workplaces": false
+  }
+}
