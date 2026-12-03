@@ -7,6 +7,7 @@
 from __future__ import annotations
 
 import logging
+import math
 import os
 import time
 from pathlib import Path
@@ -30,6 +31,7 @@ KOMPAS_TYPE_LIB = "{0422828C-F174-495E-AC5D-D31014DBBE87}"
 
 FORMAT_CONSTANTS = {"A0": 0, "A1": 1, "A2": 2, "A3": 3, "A4": 4}
 CUSTOM_FORMAT = 6
+SPDS_LAYOUT_STYLE = 103      # основная надпись по ГОСТ 21.501
 
 LAYER_WALLS = "Стены"
 LAYER_STAIR = "Лестница_и_лифт"
@@ -108,8 +110,45 @@ def get_drawing_document(app):
     return app7, drawing
 
 
+def apply_spds_layout(layout) -> None:
+    """Включает рамку и основную надпись СПДС вместо пустого оформления."""
+    try:
+        default_lib = layout.LayoutLibraryFileName
+        sys_dir = os.path.dirname(default_lib)
+        candidates = sorted(
+            name for name in os.listdir(sys_dir)
+            if name.upper().startswith("SPDS_GR") and name.lower().endswith(".lyt")
+        )
+        if not candidates:
+            logger.warning("Не найден стиль СПДС в %s", sys_dir)
+            return
+        target = os.path.join(sys_dir, candidates[-1])
+        if os.path.normcase(target) != os.path.normcase(default_lib):
+            layout.LayoutLibraryFileName = target
+            layout.LayoutStyleNumber = SPDS_LAYOUT_STYLE
+            layout.Update()
+        logger.info("Оформление: %s, стиль %s", os.path.basename(target),
+                    SPDS_LAYOUT_STYLE)
+    except Exception:  # noqa: BLE001 - без оформления чертёж всё равно строится
+        logger.warning("Не удалось включить оформление СПДС", exc_info=True)
+
+
+def fill_stamp(drawing, config: FloorConfig) -> None:
+    """Заполняет основные графы штампа (наименование и организацию)."""
+    try:
+        stamp = drawing.LayoutSheets.Item(0).Stamp
+        title = config.view.title or f"План {config.floor} этажа"
+        stamp.Text(2).Str = title
+        if config.sheet.organization:
+            stamp.Text(9).Str = config.sheet.organization
+        stamp.Update()
+    except Exception:  # noqa: BLE001
+        logger.warning("Не удалось заполнить основную надпись", exc_info=True)
+
+
 def set_sheet_format(drawing, sheet: Sheet) -> tuple[float, float]:
     layout = drawing.LayoutSheets.Item(0)
+    apply_spds_layout(layout)
     target_w, target_h = sheet.paper_size
     desired_portrait = sheet.orientation == "portrait"
 
@@ -360,6 +399,69 @@ def draw_external_loop(document, loop: Sequence[tuple[float, float]],
             document.ksLineSeg(x1, y1, x2, y2, 1)
 
 
+# ---------------------------------------------------------------------------
+# Штриховка стен (как у объектов библиотеки АС/АР)
+# ---------------------------------------------------------------------------
+HATCH_STEP = 180.0       # шаг штриховки, мм модели (1,8 мм на бумаге при 1:100)
+
+
+def _hatch_rect(document, x1: float, y1: float, x2: float, y2: float,
+                step: float) -> None:
+    """Штриховка прямоугольника под 45° отдельными тонкими линиями.
+
+    Метод ``ksHatch`` в API5 открывает составной объект и при ошибке
+    «съедает» все последующие примитивы, поэтому штриховку рисуем вручную.
+    """
+    if x2 - x1 <= 1e-6 or y2 - y1 <= 1e-6:
+        return
+    c_min = x1 - y2
+    c_max = x2 - y1
+    c = c_min
+    delta = step * math.sqrt(2.0)
+    while c <= c_max + 1e-9:
+        points: list[tuple[float, float]] = []
+        for x in (x1, x2):
+            y = x - c
+            if y1 - 1e-6 <= y <= y2 + 1e-6:
+                points.append((x, y))
+        for y in (y1, y2):
+            x = y + c
+            if x1 - 1e-6 <= x <= x2 + 1e-6:
+                points.append((x, y))
+        if len(points) >= 2:
+            points.sort()
+            document.ksLineSeg(points[0][0], points[0][1],
+                               points[-1][0], points[-1][1], 2)
+        c += delta
+
+
+def _hatch_span(document, axis: str, coord: float, start: float, end: float,
+                thickness: float, step: float) -> None:
+    if end - start <= 1e-6:
+        return
+    if axis == "h":
+        _hatch_rect(document, start, coord - thickness / 2.0,
+                    end, coord + thickness / 2.0, step)
+    else:
+        _hatch_rect(document, coord - thickness / 2.0, start,
+                    coord + thickness / 2.0, end, step)
+
+
+def hatch_walls(document, plan: PlanGeometry, external_thickness: float) -> None:
+    """Штриховка наружных стен и перегородок с учётом проёмов."""
+    for axis, coord, start, end in plan.walls.boundary_segments:
+        cuts = [(op.start, op.end) for op in plan.walls.external_openings
+                if op.wall == axis and abs(op.coord - coord) <= 1e-6]
+        for a, b in subtract((start, end), cuts):
+            _hatch_span(document, axis, coord, a, b, external_thickness, HATCH_STEP)
+
+    for segment in plan.walls.partitions:
+        cuts = [(op.start, op.end) for op in segment.sorted_openings()]
+        for a, b in subtract((segment.start, segment.end), cuts):
+            _hatch_span(document, segment.axis, segment.coord, a, b,
+                        segment.thickness, HATCH_STEP)
+
+
 def draw_external_walls(document, plan: PlanGeometry, thickness: float) -> None:
     openings = plan.walls.external_openings
     for loop in plan.walls.outer_loops:
@@ -500,6 +602,7 @@ def build_once(config: FloorConfig, output_path: str | Path,
     document.ksOpenView(view_number)
 
     document.ksLayer(layers[LAYER_WALLS])
+    hatch_walls(document, plan, config.walls.external)
     draw_external_walls(document, plan, config.walls.external)
     draw_partitions(document, plan.walls.partitions)
 
@@ -513,6 +616,7 @@ def build_once(config: FloorConfig, output_path: str | Path,
     for label in plan.labels:
         draw_label(document, label, config.scale)
     draw_title(document, config, plan, view)
+    fill_stamp(drawing, config)
 
     document.ksOpenView(0)
     if not document.ksSaveDocumentEx(str(output_path), 0):

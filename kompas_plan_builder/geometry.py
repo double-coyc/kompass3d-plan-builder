@@ -803,7 +803,11 @@ def build_labels(config: FloorConfig) -> list[LabelSpec]:
         # (ниши, шахты, части коридора).
         if not room.label and not show_area and not room.is_workroom:
             continue
-        lines: list[tuple[str, float]] = [(text, 3.5) for text in room.label_lines]
+        if room.number:
+            # Крупный номер помещения, как на планах АС/АР.
+            lines: list[tuple[str, float]] = [(room.number, 6.0)]
+        else:
+            lines = [(text, 3.5) for text in room.label_lines]
         if show_area:
             lines.append((f"S = {_fmt_area(room.rect.area_m2)} м2", 3.0))
         if room.is_workroom and show_workplaces:

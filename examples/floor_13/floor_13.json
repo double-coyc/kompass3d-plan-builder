@@ -7,7 +7,8 @@
   "floor_height": 3500,
   "sheet": {
     "format": "A2",
-    "orientation": "landscape"
+    "orientation": "landscape",
+    "organization": "КОМПАС-3D"
   },
   "view": {
     "x": null,
@@ -35,6 +36,7 @@
     {
       "id": "office_1",
       "name": "Кабинет 1",
+      "number": "1301",
       "rect": [
         0,
         23500,
@@ -50,6 +52,7 @@
     {
       "id": "office_2",
       "name": "Кабинет 2",
+      "number": "1302",
       "rect": [
         9000,
         23500,
@@ -65,6 +68,7 @@
     {
       "id": "office_3",
       "name": "Кабинет 3",
+      "number": "1303",
       "rect": [
         18000,
         23500,
@@ -80,6 +84,7 @@
     {
       "id": "office_4",
       "name": "Кабинет 4",
+      "number": "1304",
       "rect": [
         27000,
         23500,
@@ -95,6 +100,7 @@
     {
       "id": "office_5",
       "name": "Кабинет 5",
+      "number": "1305",
       "rect": [
         36000,
         24500,
@@ -110,6 +116,7 @@
     {
       "id": "office_8",
       "name": "Кабинет 8",
+      "number": "1308",
       "rect": [
         21000,
         11500,
@@ -125,6 +132,7 @@
     {
       "id": "office_7",
       "name": "Кабинет 7",
+      "number": "1307",
       "rect": [
         27000,
         11500,
@@ -140,6 +148,7 @@
     {
       "id": "office_6",
       "name": "Кабинет 6",
+      "number": "1306",
       "rect": [
         33000,
         11500,
@@ -170,6 +179,7 @@
     {
       "id": "office_9",
       "name": "Кабинет 9",
+      "number": "1309",
       "rect": [
         0,
         0,
@@ -185,6 +195,7 @@
     {
       "id": "office_10",
       "name": "Кабинет 10",
+      "number": "1310",
       "rect": [
         0,
         8500,
@@ -374,6 +385,86 @@
       "kind": "door",
       "hinge": "start",
       "side": "left"
+    },
+    {
+      "id": "w_office_1",
+      "wall": "h",
+      "coord": 30000,
+      "start": 3000,
+      "end": 6000,
+      "kind": "window"
+    },
+    {
+      "id": "w_office_2",
+      "wall": "h",
+      "coord": 30000,
+      "start": 12000,
+      "end": 15000,
+      "kind": "window"
+    },
+    {
+      "id": "w_office_3",
+      "wall": "h",
+      "coord": 30000,
+      "start": 21000,
+      "end": 24000,
+      "kind": "window"
+    },
+    {
+      "id": "w_office_4",
+      "wall": "h",
+      "coord": 30000,
+      "start": 30000,
+      "end": 33000,
+      "kind": "window"
+    },
+    {
+      "id": "w_office_5_top",
+      "wall": "h",
+      "coord": 30000,
+      "start": 37500,
+      "end": 40500,
+      "kind": "window"
+    },
+    {
+      "id": "w_office_5_right",
+      "wall": "v",
+      "coord": 42000,
+      "start": 26000,
+      "end": 28500,
+      "kind": "window"
+    },
+    {
+      "id": "w_office_9_left",
+      "wall": "v",
+      "coord": 0,
+      "start": 2500,
+      "end": 5500,
+      "kind": "window"
+    },
+    {
+      "id": "w_office_10_left",
+      "wall": "v",
+      "coord": 0,
+      "start": 10500,
+      "end": 13500,
+      "kind": "window"
+    },
+    {
+      "id": "w_office_9_bottom",
+      "wall": "h",
+      "coord": 0,
+      "start": 2500,
+      "end": 5500,
+      "kind": "window"
+    },
+    {
+      "id": "w_hall_bottom",
+      "wall": "h",
+      "coord": 0,
+      "start": 12000,
+      "end": 17000,
+      "kind": "window"
     }
   ],
   "stair_lift": {

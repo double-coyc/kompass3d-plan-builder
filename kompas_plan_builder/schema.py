@@ -250,6 +250,7 @@ class Sheet:
     orientation: str = "landscape"
     width: float | None = None
     height: float | None = None
+    organization: str = ""
 
     @property
     def paper_size(self) -> tuple[float, float]:
@@ -295,6 +296,7 @@ class Room:
     is_workroom: bool = False
     label: list[str] = field(default_factory=list)
     kind: str = "room"
+    number: str = ""
     show_area: bool | None = None
     show_workplaces: bool | None = None
     label_pos: tuple[float, float] | None = None
@@ -458,6 +460,12 @@ class FloorConfig:
                          lambda: (None if sheet_raw.get("height") is None else
                                   _num(sheet_raw.get("height"), "sheet.height", positive=True)),
                          None),
+            organization=guard(
+                "sheet.organization",
+                lambda: _str(sheet_raw.get("organization"), "sheet.organization",
+                             default="", allow_empty=True),
+                "",
+            ),
         )
 
         view_raw = guard("view", lambda: _dict(data.get("view"), "view"), {})
@@ -573,6 +581,8 @@ class FloorConfig:
                     raise ConfigError([f"{path}.label: ожидается массив строк"])
                 label = [item.strip() for item in label_raw if item.strip()]
                 kind = _str(raw.get("kind", "room"), f"{path}.kind", default="room").lower()
+                number = _str(raw.get("number", ""), f"{path}.number",
+                              default="", allow_empty=True)
                 group_raw = raw.get("group")
                 group = None
                 if group_raw is not None:
@@ -598,7 +608,7 @@ class FloorConfig:
                 continue
             rooms.append(Room(
                 id=room_id, name=name, rect=rect, is_workroom=is_workroom,
-                label=label, kind=kind, show_area=show_area,
+                label=label, kind=kind, number=number, show_area=show_area,
                 show_workplaces=show_workplaces, label_pos=label_pos,
                 group=group,
             ))
@@ -805,7 +815,7 @@ def validate_config(config: FloorConfig) -> tuple[list[str], list[str]]:
             errors.append(f"{path}.hinge: ожидается 'start' или 'end'")
         if opening.side is not None and opening.side not in DOOR_SIDES:
             errors.append(f"{path}.side: ожидается одно из {', '.join(sorted(DOOR_SIDES))}")
-        if opening.side is None:
+        if opening.side is None and opening.kind == "door":
             warnings.append(f"{path}.side: не задана сторона открывания; "
                             "будет выбрана сторона по умолчанию")
 
