@@ -235,6 +235,7 @@ def subtract(base: tuple[float, float], cuts: Iterable[tuple[float, float]]) -> 
 def wall_h(document, y: float, x1: float, x2: float, thickness: float,
            openings: Iterable[tuple[float, float]] = ()) -> None:
     for start, end in subtract((x1, x2), openings):
+        # Контур стены — толстая линия, как у объекта «Стена» библиотеки АС/АР.
         document.ksLineSeg(start, y - thickness / 2, end, y - thickness / 2, 1)
         document.ksLineSeg(start, y + thickness / 2, end, y + thickness / 2, 1)
         document.ksLineSeg(start, y - thickness / 2, start, y + thickness / 2, 1)
@@ -402,37 +403,47 @@ def draw_external_loop(document, loop: Sequence[tuple[float, float]],
 # ---------------------------------------------------------------------------
 # Штриховка стен (как у объектов библиотеки АС/АР)
 # ---------------------------------------------------------------------------
-HATCH_STEP = 180.0       # шаг штриховки, мм модели (1,8 мм на бумаге при 1:100)
+HATCH_PITCH = 200.0      # шаг пар линий штриховки «Керамика», мм модели
+HATCH_PAIR_GAP = 70.0    # расстояние между линиями в паре, мм модели
+
+
+def _hatch_line(document, x1: float, y1: float, x2: float, y2: float,
+                c: float) -> None:
+    points: list[tuple[float, float]] = []
+    for x in (x1, x2):
+        y = x - c
+        if y1 - 1e-6 <= y <= y2 + 1e-6:
+            points.append((x, y))
+    for y in (y1, y2):
+        x = y + c
+        if x1 - 1e-6 <= x <= x2 + 1e-6:
+            points.append((x, y))
+    if len(points) >= 2:
+        points.sort()
+        # Штриховка тонкая — контур стены рисуется отдельно основной линией.
+        document.ksLineSeg(points[0][0], points[0][1],
+                           points[-1][0], points[-1][1], 2)
 
 
 def _hatch_rect(document, x1: float, y1: float, x2: float, y2: float,
                 step: float) -> None:
-    """Штриховка прямоугольника под 45° отдельными тонкими линиями.
+    """Штриховка прямоугольника под 45° парами тонких линий.
 
-    Метод ``ksHatch`` в API5 открывает составной объект и при ошибке
-    «съедает» все последующие примитивы, поэтому штриховку рисуем вручную.
+    Библиотечная штриховка «Керамика» — две линии с малым зазором через
+    каждые 200 мм. ``ksHatch`` в API5 открывает составной объект и при ошибке
+    «съедает» все последующие примитивы, поэтому рисуем вручную.
     """
     if x2 - x1 <= 1e-6 or y2 - y1 <= 1e-6:
         return
     c_min = x1 - y2
     c_max = x2 - y1
+    pitch = step * math.sqrt(2.0)
+    pair = HATCH_PAIR_GAP * math.sqrt(2.0)
     c = c_min
-    delta = step * math.sqrt(2.0)
     while c <= c_max + 1e-9:
-        points: list[tuple[float, float]] = []
-        for x in (x1, x2):
-            y = x - c
-            if y1 - 1e-6 <= y <= y2 + 1e-6:
-                points.append((x, y))
-        for y in (y1, y2):
-            x = y + c
-            if x1 - 1e-6 <= x <= x2 + 1e-6:
-                points.append((x, y))
-        if len(points) >= 2:
-            points.sort()
-            document.ksLineSeg(points[0][0], points[0][1],
-                               points[-1][0], points[-1][1], 2)
-        c += delta
+        _hatch_line(document, x1, y1, x2, y2, c)
+        _hatch_line(document, x1, y1, x2, y2, c + pair)
+        c += pitch
 
 
 def _hatch_span(document, axis: str, coord: float, start: float, end: float,
@@ -453,13 +464,13 @@ def hatch_walls(document, plan: PlanGeometry, external_thickness: float) -> None
         cuts = [(op.start, op.end) for op in plan.walls.external_openings
                 if op.wall == axis and abs(op.coord - coord) <= 1e-6]
         for a, b in subtract((start, end), cuts):
-            _hatch_span(document, axis, coord, a, b, external_thickness, HATCH_STEP)
+            _hatch_span(document, axis, coord, a, b, external_thickness, HATCH_PITCH)
 
     for segment in plan.walls.partitions:
         cuts = [(op.start, op.end) for op in segment.sorted_openings()]
         for a, b in subtract((segment.start, segment.end), cuts):
             _hatch_span(document, segment.axis, segment.coord, a, b,
-                        segment.thickness, HATCH_STEP)
+                        segment.thickness, HATCH_PITCH)
 
 
 def draw_external_walls(document, plan: PlanGeometry, thickness: float) -> None:
@@ -501,11 +512,25 @@ def draw_partitions(document, partitions: Sequence[WallSegment]) -> None:
                 draw_window(document, opening, segment.thickness)
 
 
+def _draw_stair_arrow(document, x1: float, y1: float, x2: float, y2: float,
+                      angle: float) -> None:
+    """Стрелка лестницы: тонкий хвост, кружок у начала и открытая «галочка»."""
+    document.ksLineSeg(x1, y1, x2, y2, 2)
+    document.ksCircle(x1, y1, 70.0, 2)
+    length = 260.0
+    for delta in (-25.0, 25.0):
+        rad = math.radians(angle + 180.0 + delta)
+        document.ksLineSeg(x2, y2,
+                           x2 + length * math.cos(rad),
+                           y2 + length * math.sin(rad), 2)
+
+
 def draw_stair(document, stair: StairGeometry | None) -> None:
     if stair is None:
         return
     for flight in stair.flights:
         rect = flight.rect
+        # Рамка марша — основная линия, проступи — тонкие, как у библиотечной лестницы.
         polyline(document, [
             (rect.x1, rect.y1), (rect.x2, rect.y1),
             (rect.x2, rect.y2), (rect.x1, rect.y2), (rect.x1, rect.y1),
@@ -513,12 +538,10 @@ def draw_stair(document, stair: StairGeometry | None) -> None:
         for line in flight.step_lines:
             document.ksLineSeg(*line, 2)
     for line in stair.landing_lines:
-        document.ksLineSeg(*line, 1)
+        document.ksLineSeg(*line, 2)
     for flight in stair.flights:
         if flight.arrow is not None:
-            x1, y1, x2, y2, angle = flight.arrow
-            document.ksLineSeg(x1, y1, x2, y2, 2)
-            document.ksPointArraw(x2, y2, angle, 2)
+            _draw_stair_arrow(document, *flight.arrow)
 
 
 def draw_elevator(document, elevator: ElevatorGeometry | None) -> None:

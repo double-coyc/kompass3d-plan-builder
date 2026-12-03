@@ -277,8 +277,8 @@ class View:
 
 @dataclass
 class Walls:
-    external: float = 400.0
-    partition: float = 100.0
+    external: float = 250.0
+    partition: float = 250.0
     door_width: float = 900.0
 
 
@@ -488,13 +488,13 @@ class FloorConfig:
         walls_raw = guard("walls", lambda: _dict(data.get("walls"), "walls"), {})
         walls = Walls(
             external=guard("walls.external",
-                           lambda: _num(walls_raw.get("external", 400.0), "walls.external",
-                                        default=400.0, positive=True),
-                           400.0),
+                           lambda: _num(walls_raw.get("external", 250.0), "walls.external",
+                                        default=250.0, positive=True),
+                           250.0),
             partition=guard("walls.partition",
-                            lambda: _num(walls_raw.get("partition", 100.0), "walls.partition",
-                                         default=100.0, positive=True),
-                            100.0),
+                            lambda: _num(walls_raw.get("partition", 250.0), "walls.partition",
+                                         default=250.0, positive=True),
+                            250.0),
             door_width=guard("walls.door_width",
                              lambda: _num(walls_raw.get("door_width", 900.0),
                                           "walls.door_width", default=900.0, positive=True),

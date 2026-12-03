@@ -17,8 +17,8 @@
     "subtitle": "Масштаб 1:100"
   },
   "walls": {
-    "external": 400,
-    "partition": 100,
+    "external": 250,
+    "partition": 250,
     "door_width": 900
   },
   "workplace": {
@@ -477,7 +477,7 @@
       ],
       "direction": "vertical",
       "flight_width": 1400,
-      "well": 100,
+      "well": 0,
       "landing_depth": 1200,
       "riser_height": 150,
       "tread_depth": 300,
