@@ -220,32 +220,31 @@ def _ccw_turn(direction: Point, candidate: Point) -> float:
     return angle
 
 
-def room_union_loops(rooms: Sequence[Room]) -> list[list[Point]]:
-    """Возвращает замкнутые контуры объединения прямоугольников.
+def rect_union_grid(rects: Sequence[Rect]) -> tuple[list[float], list[float], set[tuple[int, int]]]:
+    """Сетка координат и занятые ячейки объединения прямоугольников."""
+    if not rects:
+        raise GeometryError("Нет прямоугольников для построения объединения")
 
-    Контуры ориентированы так, что материал (объединение) находится слева от
-    направления обхода: внешние контуры — против часовой стрелки, отверстия —
-    по часовой стрелке.  Это позволяет единообразно смещать контуры.
-    """
-    if not rooms:
-        raise GeometryError("Нет помещений для построения объединения")
-
-    xs = _unique_sorted([r.rect.x1 for r in rooms] + [r.rect.x2 for r in rooms])
-    ys = _unique_sorted([r.rect.y1 for r in rooms] + [r.rect.y2 for r in rooms])
+    xs = _unique_sorted([r.x1 for r in rects] + [r.x2 for r in rects])
+    ys = _unique_sorted([r.y1 for r in rects] + [r.y2 for r in rects])
     if len(xs) < 2 or len(ys) < 2:
-        raise GeometryError("Не удалось построить сетку координат помещений")
+        raise GeometryError("Не удалось построить сетку координат прямоугольников")
 
     occupied: set[tuple[int, int]] = set()
     for i in range(len(xs) - 1):
         cx = (xs[i] + xs[i + 1]) / 2.0
         for j in range(len(ys) - 1):
             cy = (ys[j] + ys[j + 1]) / 2.0
-            if any(room.rect.contains_point(cx, cy) for room in rooms):
+            if any(rect.contains_point(cx, cy) for rect in rects):
                 occupied.add((i, j))
-
     if not occupied:
-        raise GeometryError("Объединение помещений пусто")
+        raise GeometryError("Объединение прямоугольников пусто")
+    return xs, ys, occupied
 
+
+def grid_union_loops(xs: Sequence[float], ys: Sequence[float],
+                     occupied: set[tuple[int, int]]) -> list[list[Point]]:
+    """Обходит контуры объединения занятых ячеек сетки."""
     edges: list[tuple[Point, Point]] = []
     for (i, j) in occupied:
         x1, x2 = xs[i], xs[i + 1]
@@ -275,7 +274,7 @@ def room_union_loops(rooms: Sequence[Room]) -> list[list[Point]]:
         while current != start:
             candidates = [nxt for nxt in outgoing.get(current, []) if (current, nxt) in unused]
             if not candidates:
-                raise GeometryError("Не удалось замкнуть контур объединения помещений")
+                raise GeometryError("Не удалось замкнуть контур объединения")
             if len(candidates) == 1:
                 nxt = candidates[0]
             else:
@@ -290,15 +289,31 @@ def room_union_loops(rooms: Sequence[Room]) -> list[list[Point]]:
             current = nxt
             guard += 1
             if guard > len(edges) + 10:
-                raise GeometryError("Зацикливание при обходе контура помещений")
+                raise GeometryError("Зацикливание при обходе контура")
 
         loop = _simplify_loop(points)
         if len(loop) >= 3:
             loops.append(loop)
 
     if not loops:
-        raise GeometryError("Не удалось получить контуры помещений")
+        raise GeometryError("Не удалось получить контуры объединения")
     return loops
+
+
+def rect_union_loops(rects: Sequence[Rect]) -> list[list[Point]]:
+    """Замкнутые контуры объединения произвольных прямоугольников."""
+    xs, ys, occupied = rect_union_grid(rects)
+    return grid_union_loops(xs, ys, occupied)
+
+
+def room_union_loops(rooms: Sequence[Room]) -> list[list[Point]]:
+    """Возвращает замкнутые контуры объединения прямоугольников.
+
+    Контуры ориентированы так, что материал (объединение) находится слева от
+    направления обхода: внешние контуры — против часовой стрелки, отверстия —
+    по часовой стрелке.  Это позволяет единообразно смещать контуры.
+    """
+    return rect_union_loops([room.rect for room in rooms])
 
 
 def offset_loop(points: Sequence[Point], delta: float) -> list[Point]:

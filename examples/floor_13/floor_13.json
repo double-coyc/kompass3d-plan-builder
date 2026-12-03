@@ -390,80 +390,80 @@
       "id": "w_office_1",
       "wall": "h",
       "coord": 30000,
-      "start": 3000,
-      "end": 6000,
+      "start": 4050,
+      "end": 4950,
       "kind": "window"
     },
     {
       "id": "w_office_2",
       "wall": "h",
       "coord": 30000,
-      "start": 12000,
-      "end": 15000,
+      "start": 13050,
+      "end": 13950,
       "kind": "window"
     },
     {
       "id": "w_office_3",
       "wall": "h",
       "coord": 30000,
-      "start": 21000,
-      "end": 24000,
+      "start": 22050,
+      "end": 22950,
       "kind": "window"
     },
     {
       "id": "w_office_4",
       "wall": "h",
       "coord": 30000,
-      "start": 30000,
-      "end": 33000,
+      "start": 31050,
+      "end": 31950,
       "kind": "window"
     },
     {
       "id": "w_office_5_top",
       "wall": "h",
       "coord": 30000,
-      "start": 37500,
-      "end": 40500,
+      "start": 38550,
+      "end": 39450,
       "kind": "window"
     },
     {
       "id": "w_office_5_right",
       "wall": "v",
       "coord": 42000,
-      "start": 26000,
-      "end": 28500,
+      "start": 26800,
+      "end": 27700,
       "kind": "window"
     },
     {
       "id": "w_office_9_left",
       "wall": "v",
       "coord": 0,
-      "start": 2500,
-      "end": 5500,
+      "start": 3550,
+      "end": 4450,
       "kind": "window"
     },
     {
       "id": "w_office_10_left",
       "wall": "v",
       "coord": 0,
-      "start": 10500,
-      "end": 13500,
+      "start": 11550,
+      "end": 12450,
       "kind": "window"
     },
     {
       "id": "w_office_9_bottom",
       "wall": "h",
       "coord": 0,
-      "start": 2500,
-      "end": 5500,
+      "start": 3550,
+      "end": 4450,
       "kind": "window"
     },
     {
       "id": "w_hall_bottom",
       "wall": "h",
       "coord": 0,
-      "start": 12000,
-      "end": 17000,
+      "start": 14050,
+      "end": 14950,
       "kind": "window"
     }
   ],

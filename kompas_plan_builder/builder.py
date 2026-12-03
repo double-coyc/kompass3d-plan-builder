@@ -18,8 +18,10 @@ from .geometry import (
     ElevatorGeometry,
     LabelSpec,
     PlanGeometry,
+    Rect,
     StairGeometry,
-    WallSegment,
+    rect_union_grid,
+    rect_union_loops,
 )
 from .reports import ViewPlacement
 from .schema import FloorConfig, Opening, Sheet
@@ -232,25 +234,6 @@ def subtract(base: tuple[float, float], cuts: Iterable[tuple[float, float]]) -> 
     return spans
 
 
-def wall_h(document, y: float, x1: float, x2: float, thickness: float,
-           openings: Iterable[tuple[float, float]] = ()) -> None:
-    for start, end in subtract((x1, x2), openings):
-        # Контур стены — толстая линия, как у объекта «Стена» библиотеки АС/АР.
-        document.ksLineSeg(start, y - thickness / 2, end, y - thickness / 2, 1)
-        document.ksLineSeg(start, y + thickness / 2, end, y + thickness / 2, 1)
-        document.ksLineSeg(start, y - thickness / 2, start, y + thickness / 2, 1)
-        document.ksLineSeg(end, y - thickness / 2, end, y + thickness / 2, 1)
-
-
-def wall_v(document, x: float, y1: float, y2: float, thickness: float,
-           openings: Iterable[tuple[float, float]] = ()) -> None:
-    for start, end in subtract((y1, y2), openings):
-        document.ksLineSeg(x - thickness / 2, start, x - thickness / 2, end, 1)
-        document.ksLineSeg(x + thickness / 2, start, x + thickness / 2, end, 1)
-        document.ksLineSeg(x - thickness / 2, start, x + thickness / 2, start, 1)
-        document.ksLineSeg(x - thickness / 2, end, x + thickness / 2, end, 1)
-
-
 def polyline(document, points: Sequence[tuple[float, float]], style: int = 1) -> None:
     for first, second in zip(points, points[1:]):
         document.ksLineSeg(first[0], first[1], second[0], second[1], style)
@@ -342,62 +325,81 @@ def draw_door(document, opening: Opening, thickness: float) -> None:
         draw_door_v(document, opening, thickness)
 
 
-def draw_window(document, opening: Opening, thickness: float) -> None:
+def _window_inner_sign(opening: Opening, thickness: float,
+                       rooms: Sequence) -> int:
+    """Направление от оси стены в сторону помещения (+1) или наружу (-1)."""
+    middle = (opening.start + opening.end) / 2.0
+    probe = thickness * 1.5
     if opening.wall == "h":
-        document.ksLineSeg(opening.start, opening.coord,
-                           opening.end, opening.coord, 2)
-        document.ksLineSeg(opening.start, opening.coord - thickness / 4.0,
-                           opening.end, opening.coord - thickness / 4.0, 2)
-        document.ksLineSeg(opening.start, opening.coord + thickness / 4.0,
-                           opening.end, opening.coord + thickness / 4.0, 2)
+        above = any(r.rect.contains_point(middle, opening.coord + probe) for r in rooms)
+        below = any(r.rect.contains_point(middle, opening.coord - probe) for r in rooms)
     else:
-        document.ksLineSeg(opening.coord, opening.start,
-                           opening.coord, opening.end, 2)
-        document.ksLineSeg(opening.coord - thickness / 4.0, opening.start,
-                           opening.coord - thickness / 4.0, opening.end, 2)
-        document.ksLineSeg(opening.coord + thickness / 4.0, opening.start,
-                           opening.coord + thickness / 4.0, opening.end, 2)
+        above = any(r.rect.contains_point(opening.coord + probe, middle) for r in rooms)
+        below = any(r.rect.contains_point(opening.coord - probe, middle) for r in rooms)
+    if above and not below:
+        return 1
+    if below and not above:
+        return -1
+    return 1
 
 
-def _matching_external_openings(
-    edge_axis: str, edge_coord: float, thickness: float,
-    openings: Sequence[Opening],
-) -> list[Opening]:
+def draw_window(document, opening: Opening, thickness: float,
+                rooms: Sequence = ()) -> None:
+    """Окно как в библиотеке АС/АР: тонкие линии по граням и линия окна.
+
+    Торцы (откосы) уже нарисованы толстым контуром объединения стен, поэтому
+    здесь остаются только тонкие линии обеих граней стены и линия оконного
+    блока ближе к внутренней грани.
+    """
     half = thickness / 2.0
-    result: list[Opening] = []
-    for opening in openings:
-        if opening.wall != edge_axis:
-            continue
-        if abs(abs(opening.coord - edge_coord) - half) <= 1e-6:
-            result.append(opening)
-    return result
+    sign = _window_inner_sign(opening, thickness, rooms)
+    inner = opening.coord + sign * half
+    frame = inner - sign * thickness / 4.0
+    if opening.wall == "h":
+        for y in (inner, opening.coord - half, frame):
+            document.ksLineSeg(opening.start, y, opening.end, y, 2)
+    else:
+        for x in (inner, opening.coord - half, frame):
+            document.ksLineSeg(x, opening.start, x, opening.end, 2)
 
 
-def draw_external_loop(document, loop: Sequence[tuple[float, float]],
-                       openings: Sequence[Opening], thickness: float) -> None:
-    for first, second in zip(loop, list(loop[1:]) + [loop[0]]):
-        x1, y1 = first
-        x2, y2 = second
-        if abs(y1 - y2) <= 1e-6:                 # горизонтальное ребро
-            start, end = sorted((x1, x2))
-            cuts = [(op.start, op.end)
-                    for op in _matching_external_openings("h", y1, thickness, openings)]
-            for a, b in subtract((start, end), cuts):
-                if x1 <= x2:
-                    document.ksLineSeg(a, y1, b, y2, 1)
-                else:
-                    document.ksLineSeg(b, y1, a, y2, 1)
-        elif abs(x1 - x2) <= 1e-6:               # вертикальное ребро
-            start, end = sorted((y1, y2))
-            cuts = [(op.start, op.end)
-                    for op in _matching_external_openings("v", x1, thickness, openings)]
-            for a, b in subtract((start, end), cuts):
-                if y1 <= y2:
-                    document.ksLineSeg(x1, a, x2, b, 1)
-                else:
-                    document.ksLineSeg(x1, b, x2, a, 1)
-        else:
-            document.ksLineSeg(x1, y1, x2, y2, 1)
+def wall_band_rects(plan: PlanGeometry, thickness: float,
+                    cut_kinds: set[str]) -> list[Rect]:
+    """Прямоугольники стен; наружные полосы продлены на t/2 до углов.
+
+    Проёмы указанных видов вырезаются из полос, поэтому контур объединения
+    сам даёт чистые торцы, а стыки стен остаются без лишних линий.
+    """
+    rects: list[Rect] = []
+
+    for axis, coord, start, end in plan.walls.boundary_segments:
+        cuts = [(op.start, op.end) for op in plan.walls.external_openings
+                if op.wall == axis and abs(op.coord - coord) <= 1e-6
+                and op.kind in cut_kinds]
+        half = thickness / 2.0
+        for a, b in subtract((start - half, end + half), cuts):
+            if b - a <= 1e-6:
+                continue
+            if axis == "h":
+                rects.append(Rect(a, coord - half, b, coord + half))
+            else:
+                rects.append(Rect(coord - half, a, coord + half, b))
+
+    for segment in plan.walls.partitions:
+        cuts = [(op.start, op.end) for op in segment.sorted_openings()
+                if op.kind in cut_kinds]
+        half = segment.thickness / 2.0
+        # Продлеваем перегородку на полтолщины: её торец доходит до дальней
+        # грани встречной стены, и в стыке не остаётся ступеньки.
+        for a, b in subtract((segment.start - half, segment.end + half), cuts):
+            if b - a <= 1e-6:
+                continue
+            if segment.axis == "h":
+                rects.append(Rect(a, segment.coord - half, b, segment.coord + half))
+            else:
+                rects.append(Rect(segment.coord - half, a, segment.coord + half, b))
+
+    return rects
 
 
 # ---------------------------------------------------------------------------
@@ -439,77 +441,50 @@ def _hatch_rect(document, x1: float, y1: float, x2: float, y2: float,
     c_max = x2 - y1
     pitch = step * math.sqrt(2.0)
     pair = HATCH_PAIR_GAP * math.sqrt(2.0)
-    c = c_min
+    # Общая фаза для всех прямоугольников: штриховка продолжается через стыки.
+    c = math.floor(c_min / pitch) * pitch
     while c <= c_max + 1e-9:
         _hatch_line(document, x1, y1, x2, y2, c)
         _hatch_line(document, x1, y1, x2, y2, c + pair)
         c += pitch
 
 
-def _hatch_span(document, axis: str, coord: float, start: float, end: float,
-                thickness: float, step: float) -> None:
-    if end - start <= 1e-6:
+def hatch_wall_union(document, rects: Sequence[Rect], step: float) -> None:
+    """Штриховка объединения стен; проёмы уже вырезаны из прямоугольников."""
+    if not rects:
         return
-    if axis == "h":
-        _hatch_rect(document, start, coord - thickness / 2.0,
-                    end, coord + thickness / 2.0, step)
-    else:
-        _hatch_rect(document, coord - thickness / 2.0, start,
-                    coord + thickness / 2.0, end, step)
+    xs, ys, occupied = rect_union_grid(rects)
+    for i, j in occupied:
+        _hatch_rect(document, xs[i], ys[j], xs[i + 1], ys[j + 1], step)
 
 
-def hatch_walls(document, plan: PlanGeometry, external_thickness: float) -> None:
-    """Штриховка наружных стен и перегородок с учётом проёмов."""
-    for axis, coord, start, end in plan.walls.boundary_segments:
-        cuts = [(op.start, op.end) for op in plan.walls.external_openings
-                if op.wall == axis and abs(op.coord - coord) <= 1e-6]
-        for a, b in subtract((start, end), cuts):
-            _hatch_span(document, axis, coord, a, b, external_thickness, HATCH_PITCH)
+def draw_wall_union(document, plan: PlanGeometry, config) -> None:
+    """Стены одним объединением: общий контур, стыки без лишних линий."""
+    thickness = config.walls.external
+    cut_windows = {"door", "window"}
 
-    for segment in plan.walls.partitions:
-        cuts = [(op.start, op.end) for op in segment.sorted_openings()]
-        for a, b in subtract((segment.start, segment.end), cuts):
-            _hatch_span(document, segment.axis, segment.coord, a, b,
-                        segment.thickness, HATCH_PITCH)
+    hatch_wall_union(document, wall_band_rects(plan, thickness, cut_windows),
+                     HATCH_PITCH)
 
+    # Окна тоже вырезаем из контура: толстые линии стены прерываются, а окно
+    # рисуется тонкими линиями, как у библиотечного объекта (см. draw_window).
+    contour_rects = wall_band_rects(plan, thickness, cut_windows)
+    for loop in rect_union_loops(contour_rects):
+        for first, second in zip(loop, list(loop[1:]) + [loop[0]]):
+            document.ksLineSeg(first[0], first[1], second[0], second[1], 1)
 
-def draw_external_walls(document, plan: PlanGeometry, thickness: float) -> None:
-    openings = plan.walls.external_openings
-    for loop in plan.walls.outer_loops:
-        draw_external_loop(document, loop, openings, thickness)
-    for loop in plan.walls.inner_loops:
-        draw_external_loop(document, loop, openings, thickness)
-
-    # Торцы проёмов в наружной стене и полотна/окна.
-    for opening in openings:
-        if opening.wall == "h":
-            for x in (opening.start, opening.end):
-                document.ksLineSeg(x, opening.coord - thickness / 2.0,
-                                   x, opening.coord + thickness / 2.0, 1)
-        else:
-            for y in (opening.start, opening.end):
-                document.ksLineSeg(opening.coord - thickness / 2.0, y,
-                                   opening.coord + thickness / 2.0, y, 1)
+    for opening in plan.walls.external_openings:
         if opening.kind == "door":
             draw_door(document, opening, thickness)
         else:
-            draw_window(document, opening, thickness)
+            draw_window(document, opening, thickness, config.rooms)
 
-
-def draw_partitions(document, partitions: Sequence[WallSegment]) -> None:
-    for segment in partitions:
-        intervals = [(op.start, op.end) for op in segment.sorted_openings()]
-        if segment.axis == "h":
-            wall_h(document, segment.coord, segment.start, segment.end,
-                   segment.thickness, intervals)
-        else:
-            wall_v(document, segment.coord, segment.start, segment.end,
-                   segment.thickness, intervals)
+    for segment in plan.walls.partitions:
         for opening in segment.sorted_openings():
             if opening.kind == "door":
                 draw_door(document, opening, segment.thickness)
             else:
-                draw_window(document, opening, segment.thickness)
+                draw_window(document, opening, segment.thickness, config.rooms)
 
 
 def _draw_stair_arrow(document, x1: float, y1: float, x2: float, y2: float,
@@ -625,9 +600,7 @@ def build_once(config: FloorConfig, output_path: str | Path,
     document.ksOpenView(view_number)
 
     document.ksLayer(layers[LAYER_WALLS])
-    hatch_walls(document, plan, config.walls.external)
-    draw_external_walls(document, plan, config.walls.external)
-    draw_partitions(document, plan.walls.partitions)
+    draw_wall_union(document, plan, config)
 
     document.ksLayer(layers[LAYER_STAIR])
     draw_stair(document, plan.stair)
