@@ -387,35 +387,67 @@
       "side": "left"
     },
     {
-      "id": "w_office_1",
+      "id": "w_office_1_a",
       "wall": "h",
       "coord": 30000,
-      "start": 4050,
-      "end": 4950,
+      "start": 1400,
+      "end": 2300,
       "kind": "window"
     },
     {
-      "id": "w_office_2",
+      "id": "w_office_1_b",
       "wall": "h",
       "coord": 30000,
-      "start": 13050,
-      "end": 13950,
+      "start": 6700,
+      "end": 7600,
       "kind": "window"
     },
     {
-      "id": "w_office_3",
+      "id": "w_office_2_a",
       "wall": "h",
       "coord": 30000,
-      "start": 22050,
-      "end": 22950,
+      "start": 10400,
+      "end": 11300,
       "kind": "window"
     },
     {
-      "id": "w_office_4",
+      "id": "w_office_2_b",
       "wall": "h",
       "coord": 30000,
-      "start": 31050,
-      "end": 31950,
+      "start": 15700,
+      "end": 16600,
+      "kind": "window"
+    },
+    {
+      "id": "w_office_3_a",
+      "wall": "h",
+      "coord": 30000,
+      "start": 19400,
+      "end": 20300,
+      "kind": "window"
+    },
+    {
+      "id": "w_office_3_b",
+      "wall": "h",
+      "coord": 30000,
+      "start": 24700,
+      "end": 25600,
+      "kind": "window"
+    },
+    {
+      "id": "w_office_4_a",
+      "wall": "h",
+      "coord": 30000,
+      "start": 28400,
+      "end": 29300,
+      "kind": "window"
+    },
+    {
+      "id": "w_office_4_b",
+      "wall": "h",
+      "coord": 30000,
+      "start": 33700,
+      "end": 34600,
       "kind": "window"
     },
     {
@@ -435,19 +467,59 @@
       "kind": "window"
     },
     {
-      "id": "w_office_9_left",
-      "wall": "v",
-      "coord": 0,
-      "start": 3550,
-      "end": 4450,
+      "id": "w_office_8_bottom",
+      "wall": "h",
+      "coord": 11500,
+      "start": 23550,
+      "end": 24450,
       "kind": "window"
     },
     {
-      "id": "w_office_10_left",
+      "id": "w_office_7_bottom",
+      "wall": "h",
+      "coord": 11500,
+      "start": 29550,
+      "end": 30450,
+      "kind": "window"
+    },
+    {
+      "id": "w_office_6_bottom",
+      "wall": "h",
+      "coord": 11500,
+      "start": 35550,
+      "end": 36450,
+      "kind": "window"
+    },
+    {
+      "id": "w_office_10_left_a",
       "wall": "v",
       "coord": 0,
-      "start": 11550,
-      "end": 12450,
+      "start": 9900,
+      "end": 10800,
+      "kind": "window"
+    },
+    {
+      "id": "w_office_10_left_b",
+      "wall": "v",
+      "coord": 0,
+      "start": 14700,
+      "end": 15600,
+      "kind": "window"
+    },
+    {
+      "id": "w_office_9_left_a",
+      "wall": "v",
+      "coord": 0,
+      "start": 1400,
+      "end": 2300,
+      "kind": "window"
+    },
+    {
+      "id": "w_office_9_left_b",
+      "wall": "v",
+      "coord": 0,
+      "start": 6200,
+      "end": 7100,
       "kind": "window"
     },
     {
@@ -485,9 +557,9 @@
     },
     "elevator": {
       "rect": [
-        39000,
+        38875,
         19000,
-        42000,
+        41875,
         22000
       ],
       "door_side": "left",

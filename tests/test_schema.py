@@ -134,8 +134,8 @@ class TestLoadConfig(unittest.TestCase):
         config = load_config(example_path)
         self.assertEqual(config.floor, 13)
         self.assertEqual(len(config.rooms), 15)
-        self.assertEqual(len(config.openings), 21)
-        self.assertEqual(sum(op.kind == "window" for op in config.openings), 10)
+        self.assertEqual(len(config.openings), 30)
+        self.assertEqual(sum(op.kind == "window" for op in config.openings), 19)
         self.assertEqual(config.rooms[0].number, "1301")
 
 

@@ -153,6 +153,7 @@ class ElevatorGeometry:
     outline_lines: list[Line]
     door_lines: list[Line]
     diagonal_lines: list[Line]
+    cab_lines: list[Line] = field(default_factory=list)
 
 
 @dataclass
@@ -757,14 +758,14 @@ def build_elevator_geometry(config: FloorConfig) -> ElevatorGeometry | None:
             outline.append((x1, y1, door_start, y1))
             outline.append((door_end, y1, x2, y2))
             # Дверь лифта уходит внутрь шахты от соответствующей стороны.
-            inner_y = y1 - 100.0 if side_name == "top" else y1 + 100.0
+            inner_y = y1 - 150.0 if side_name == "top" else y1 + 150.0
             door_lines.append((door_start, inner_y, door_end, inner_y))
             door_lines.append((door_start, y1, door_start, inner_y))
             door_lines.append((door_end, y1, door_end, inner_y))
         else:                        # вертикальная сторона
             outline.append((x1, y1, x1, door_start))
             outline.append((x1, door_end, x2, y2))
-            inner_x = x1 + 100.0 if side_name == "left" else x1 - 100.0
+            inner_x = x1 + 150.0 if side_name == "left" else x1 - 150.0
             door_lines.append((inner_x, door_start, inner_x, door_end))
             door_lines.append((x1, door_start, inner_x, door_start))
             door_lines.append((x1, door_end, inner_x, door_end))
@@ -786,9 +787,18 @@ def build_elevator_geometry(config: FloorConfig) -> ElevatorGeometry | None:
     else:
         outline.append((rect.x2, rect.y1, rect.x2, rect.y2))
 
+    # Внутренняя кабина: тонкая рамка внутри шахты, как у библиотечного лифта.
+    inset = 150.0
+    cab = Rect(rect.x1 + inset, rect.y1 + inset, rect.x2 - inset, rect.y2 - inset)
+    cab_lines = [
+        (cab.x1, cab.y1, cab.x2, cab.y1),
+        (cab.x2, cab.y1, cab.x2, cab.y2),
+        (cab.x2, cab.y2, cab.x1, cab.y2),
+        (cab.x1, cab.y2, cab.x1, cab.y1),
+    ]
     diagonals = [
-        (rect.x1, rect.y1, rect.x2, rect.y2),
-        (rect.x1, rect.y2, rect.x2, rect.y1),
+        (cab.x1, cab.y1, cab.x2, cab.y2),
+        (cab.x1, cab.y2, cab.x2, cab.y1),
     ]
     return ElevatorGeometry(
         rect=rect,
@@ -798,6 +808,7 @@ def build_elevator_geometry(config: FloorConfig) -> ElevatorGeometry | None:
         outline_lines=outline,
         door_lines=door_lines,
         diagonal_lines=diagonals,
+        cab_lines=cab_lines,
     )
 
 

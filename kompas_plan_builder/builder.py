@@ -218,6 +218,45 @@ def make_layers(view, names: Sequence[str]) -> dict[str, int]:
 # ---------------------------------------------------------------------------
 # Примитивы
 # ---------------------------------------------------------------------------
+class PaperDocument:
+    """Обёртка документа: переводит координаты модели в миллиметры листа.
+
+    Геометрия хранится в масштабе 1:1 на листе, поэтому при копировании
+    чертежа в другой лист А2 он не увеличивается в 100 раз.
+    """
+
+    def __init__(self, document, factor: float):
+        self._document = document
+        self._factor = factor
+
+    def __getattr__(self, name):
+        return getattr(self._document, name)
+
+    def _xy(self, x: float, y: float) -> tuple[float, float]:
+        return x * self._factor, y * self._factor
+
+    def ksLineSeg(self, x1, y1, x2, y2, style):
+        x1, y1 = self._xy(x1, y1)
+        x2, y2 = self._xy(x2, y2)
+        self._document.ksLineSeg(x1, y1, x2, y2, style)
+
+    def ksArcByAngle(self, x, y, radius, a1, a2, style1, style2):
+        x, y = self._xy(x, y)
+        self._document.ksArcByAngle(x, y, radius * self._factor, a1, a2, style1, style2)
+
+    def ksCircle(self, x, y, radius, style):
+        x, y = self._xy(x, y)
+        self._document.ksCircle(x, y, radius * self._factor, style)
+
+    def ksPointArraw(self, x, y, angle, size):
+        x, y = self._xy(x, y)
+        self._document.ksPointArraw(x, y, angle, size)
+
+    def ksText(self, x, y, angle, height, width_factor, alignment, text):
+        x, y = self._xy(x, y)
+        self._document.ksText(x, y, angle, height, width_factor, alignment, text)
+
+
 def subtract(base: tuple[float, float], cuts: Iterable[tuple[float, float]]) -> list[tuple[float, float]]:
     spans = [base]
     for cut_start, cut_end in cuts:
@@ -354,12 +393,14 @@ def draw_window(document, opening: Opening, thickness: float,
     half = thickness / 2.0
     sign = _window_inner_sign(opening, thickness, rooms)
     inner = opening.coord + sign * half
+    # Вторая грань стены всегда напротив внутренней, а не «coord - half».
+    outer = opening.coord - sign * half
     frame = inner - sign * thickness / 4.0
     if opening.wall == "h":
-        for y in (inner, opening.coord - half, frame):
+        for y in (inner, outer, frame):
             document.ksLineSeg(opening.start, y, opening.end, y, 2)
     else:
-        for x in (inner, opening.coord - half, frame):
+        for x in (inner, outer, frame):
             document.ksLineSeg(x, opening.start, x, opening.end, 2)
 
 
@@ -524,6 +565,8 @@ def draw_elevator(document, elevator: ElevatorGeometry | None) -> None:
         return
     for line in elevator.outline_lines:
         document.ksLineSeg(*line, 1)
+    for line in elevator.cab_lines:
+        document.ksLineSeg(*line, 2)
     for line in elevator.diagonal_lines:
         document.ksLineSeg(*line, 2)
     for line in elevator.door_lines:
@@ -581,7 +624,8 @@ def build_once(config: FloorConfig, output_path: str | Path,
     view_param.Init()
     view_param.x = view.x
     view_param.y = view.y
-    view_param.scale_ = view.scale
+    # Геометрия переводится в миллиметры листа, поэтому вид создаётся 1:1.
+    view_param.scale_ = 1.0
     title = config.view.title or f"План {config.floor} этажа"
     view_param.name = title
     result = document.ksCreateSheetView(view_param, 0)
@@ -592,6 +636,7 @@ def build_once(config: FloorConfig, output_path: str | Path,
     else:
         view_number = int(result) if result else 1
     logger.info("Создан вид №%s: %s, масштаб %s", view_number, title, config.scale_text)
+    logger.info("Вид 1:1, геометрия переведена в миллиметры листа для копирования на А2")
 
     views = drawing.ViewsAndLayersManager.Views
     view_object = views.ViewByNumber(view_number)
@@ -599,19 +644,22 @@ def build_once(config: FloorConfig, output_path: str | Path,
 
     document.ksOpenView(view_number)
 
+    # Все размеры модели уменьшаются до миллиметров листа (1:100).
+    paper = PaperDocument(document, config.scale)
+
     document.ksLayer(layers[LAYER_WALLS])
-    draw_wall_union(document, plan, config)
+    draw_wall_union(paper, plan, config)
 
     document.ksLayer(layers[LAYER_STAIR])
-    draw_stair(document, plan.stair)
-    draw_elevator(document, plan.elevator)
+    draw_stair(paper, plan.stair)
+    draw_elevator(paper, plan.elevator)
 
     document.ksLayer(layers[LAYER_DIMENSIONS])
-    draw_dimensions(document, plan.dimensions, config.scale,
+    draw_dimensions(paper, plan.dimensions, config.scale,
                     config.dimensions.text_height)
     for label in plan.labels:
-        draw_label(document, label, config.scale)
-    draw_title(document, config, plan, view)
+        draw_label(paper, label, config.scale)
+    draw_title(paper, config, plan, view)
     fill_stamp(drawing, config)
 
     document.ksOpenView(0)
