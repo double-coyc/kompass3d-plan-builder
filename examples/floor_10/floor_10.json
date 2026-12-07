@@ -1,0 +1,601 @@
+{
+  "schema_version": 1,
+  "project": "Вариант 18 — офисный этаж (10 этаж)",
+  "floor": 10,
+  "units": "mm",
+  "scale": "1:100",
+  "floor_height": 3500,
+  "sheet": {
+    "format": "A2",
+    "orientation": "landscape",
+    "organization": "КОМПАС-3D"
+  },
+  "view": {
+    "x": null,
+    "y": null,
+    "title": "План 10 этажа",
+    "subtitle": "Масштаб 1:100"
+  },
+  "walls": {
+    "external": 250,
+    "partition": 250,
+    "door_width": 900
+  },
+  "workplace": {
+    "area_per_workplace_m2": 4.5,
+    "workplaces_per_group": 2
+  },
+  "sockets": {
+    "enabled": true,
+    "symbol_size": 300,
+    "edge_margin": 400
+  },
+  "dimensions": {
+    "overall": true,
+    "chain": true,
+    "overall_gap": 1500,
+    "chain_gap": 3300,
+    "text_height": 3.5
+  },
+  "rooms": [
+    {
+      "id": "office_1",
+      "name": "Кабинет 1001",
+      "number": "1001",
+      "rect": [
+        5000,
+        23000,
+        16000,
+        30000
+      ],
+      "is_workroom": true,
+      "kind": "room",
+      "label": [
+        "Кабинет 1001"
+      ]
+    },
+    {
+      "id": "office_2",
+      "name": "Кабинет 1002",
+      "number": "1002",
+      "rect": [
+        16000,
+        24000,
+        25000,
+        30000
+      ],
+      "is_workroom": true,
+      "kind": "room",
+      "label": [
+        "Кабинет 1002"
+      ]
+    },
+    {
+      "id": "office_3",
+      "name": "Кабинет 1003",
+      "number": "1003",
+      "rect": [
+        25000,
+        24500,
+        33000,
+        30000
+      ],
+      "is_workroom": true,
+      "kind": "room",
+      "label": [
+        "Кабинет 1003"
+      ]
+    },
+    {
+      "id": "office_4",
+      "name": "Кабинет 1004",
+      "number": "1004",
+      "rect": [
+        33000,
+        25000,
+        40000,
+        30000
+      ],
+      "is_workroom": true,
+      "kind": "room",
+      "label": [
+        "Кабинет 1004"
+      ]
+    },
+    {
+      "id": "office_5",
+      "name": "Кабинет 1005",
+      "number": "1005",
+      "rect": [
+        38000,
+        7000,
+        42000,
+        12000
+      ],
+      "is_workroom": true,
+      "kind": "room",
+      "label": [
+        "Кабинет 1005"
+      ]
+    },
+    {
+      "id": "office_6",
+      "name": "Кабинет 1006",
+      "number": "1006",
+      "rect": [
+        34000,
+        7500,
+        38000,
+        12000
+      ],
+      "is_workroom": true,
+      "kind": "room",
+      "label": [
+        "Кабинет 1006"
+      ]
+    },
+    {
+      "id": "office_7",
+      "name": "Кабинет 1007",
+      "number": "1007",
+      "rect": [
+        38000,
+        12000,
+        42000,
+        16500
+      ],
+      "is_workroom": true,
+      "kind": "room",
+      "label": [
+        "Кабинет 1007"
+      ]
+    },
+    {
+      "id": "server_8",
+      "name": "Серверная 1008",
+      "number": "1008",
+      "rect": [
+        34000,
+        12000,
+        38000,
+        16500
+      ],
+      "is_workroom": false,
+      "kind": "service",
+      "label": [
+        "Серверная 1008"
+      ]
+    },
+    {
+      "id": "office_9",
+      "name": "Кабинет 1009",
+      "number": "1009",
+      "rect": [
+        0,
+        0,
+        8000,
+        5500
+      ],
+      "is_workroom": true,
+      "kind": "room",
+      "label": [
+        "Кабинет 1009"
+      ]
+    },
+    {
+      "id": "office_10",
+      "name": "Кабинет 1010",
+      "number": "1010",
+      "rect": [
+        0,
+        5500,
+        8000,
+        11000
+      ],
+      "is_workroom": true,
+      "kind": "room",
+      "label": [
+        "Кабинет 1010"
+      ]
+    },
+    {
+      "id": "corridor",
+      "name": "Коридор",
+      "rect": [
+        0,
+        16500,
+        42000,
+        23000
+      ],
+      "is_workroom": false,
+      "kind": "corridor",
+      "group": "corridor",
+      "show_area": false,
+      "label": [
+        "Коридор"
+      ],
+      "label_pos": [
+        21000,
+        19500
+      ]
+    },
+    {
+      "id": "corridor_2",
+      "name": "Коридор (у 1002)",
+      "rect": [
+        16000,
+        23000,
+        25000,
+        24000
+      ],
+      "is_workroom": false,
+      "kind": "corridor",
+      "group": "corridor",
+      "show_area": false,
+      "label": []
+    },
+    {
+      "id": "corridor_3",
+      "name": "Коридор (у 1003)",
+      "rect": [
+        25000,
+        23000,
+        33000,
+        24500
+      ],
+      "is_workroom": false,
+      "kind": "corridor",
+      "group": "corridor",
+      "show_area": false,
+      "label": []
+    },
+    {
+      "id": "corridor_4",
+      "name": "Коридор (у 1004)",
+      "rect": [
+        33000,
+        23000,
+        42000,
+        25000
+      ],
+      "is_workroom": false,
+      "kind": "corridor",
+      "group": "corridor",
+      "show_area": false,
+      "label": []
+    },
+    {
+      "id": "hall",
+      "name": "Холл",
+      "rect": [
+        8000,
+        0,
+        34000,
+        16500
+      ],
+      "is_workroom": false,
+      "kind": "hall",
+      "group": "corridor",
+      "show_area": false,
+      "label": []
+    },
+    {
+      "id": "hall_west",
+      "name": "Холл (запад)",
+      "rect": [
+        0,
+        11000,
+        8000,
+        16500
+      ],
+      "is_workroom": false,
+      "kind": "hall",
+      "group": "corridor",
+      "show_area": false,
+      "label": []
+    },
+    {
+      "id": "niche",
+      "name": "Ниша",
+      "rect": [
+        40000,
+        25000,
+        42000,
+        30000
+      ],
+      "is_workroom": false,
+      "kind": "hall",
+      "group": "corridor",
+      "show_area": false,
+      "label": []
+    }
+  ],
+  "openings": [
+    {
+      "id": "d_1001",
+      "wall": "h",
+      "coord": 23000,
+      "start": 14500,
+      "end": 15400,
+      "kind": "door",
+      "hinge": "start",
+      "side": "up"
+    },
+    {
+      "id": "d_1002",
+      "wall": "h",
+      "coord": 24000,
+      "start": 23500,
+      "end": 24400,
+      "kind": "door",
+      "hinge": "start",
+      "side": "up"
+    },
+    {
+      "id": "d_1003",
+      "wall": "h",
+      "coord": 24500,
+      "start": 31500,
+      "end": 32400,
+      "kind": "door",
+      "hinge": "start",
+      "side": "up"
+    },
+    {
+      "id": "d_1004",
+      "wall": "h",
+      "coord": 25000,
+      "start": 38000,
+      "end": 38900,
+      "kind": "door",
+      "hinge": "start",
+      "side": "up"
+    },
+    {
+      "id": "d_1007",
+      "wall": "h",
+      "coord": 16500,
+      "start": 39500,
+      "end": 40400,
+      "kind": "door",
+      "hinge": "start",
+      "side": "down"
+    },
+    {
+      "id": "d_1008",
+      "wall": "h",
+      "coord": 16500,
+      "start": 35500,
+      "end": 36400,
+      "kind": "door",
+      "hinge": "start",
+      "side": "down"
+    },
+    {
+      "id": "d_1006",
+      "wall": "v",
+      "coord": 34000,
+      "start": 9000,
+      "end": 9900,
+      "kind": "door",
+      "hinge": "start",
+      "side": "right"
+    },
+    {
+      "id": "d_1005",
+      "wall": "v",
+      "coord": 38000,
+      "start": 8500,
+      "end": 9400,
+      "kind": "door",
+      "hinge": "start",
+      "side": "right"
+    },
+    {
+      "id": "d_1009",
+      "wall": "v",
+      "coord": 8000,
+      "start": 3000,
+      "end": 3900,
+      "kind": "door",
+      "hinge": "start",
+      "side": "left"
+    },
+    {
+      "id": "d_1010",
+      "wall": "v",
+      "coord": 8000,
+      "start": 7000,
+      "end": 7900,
+      "kind": "door",
+      "hinge": "start",
+      "side": "left"
+    },
+    {
+      "id": "w_1001_6500",
+      "wall": "h",
+      "coord": 30000,
+      "start": 6500,
+      "end": 7400,
+      "kind": "window"
+    },
+    {
+      "id": "w_1001_13000",
+      "wall": "h",
+      "coord": 30000,
+      "start": 13000,
+      "end": 13900,
+      "kind": "window"
+    },
+    {
+      "id": "w_1002_17000",
+      "wall": "h",
+      "coord": 30000,
+      "start": 17000,
+      "end": 17900,
+      "kind": "window"
+    },
+    {
+      "id": "w_1002_23100",
+      "wall": "h",
+      "coord": 30000,
+      "start": 23100,
+      "end": 24000,
+      "kind": "window"
+    },
+    {
+      "id": "w_1003_25800",
+      "wall": "h",
+      "coord": 30000,
+      "start": 25800,
+      "end": 26700,
+      "kind": "window"
+    },
+    {
+      "id": "w_1003_31300",
+      "wall": "h",
+      "coord": 30000,
+      "start": 31300,
+      "end": 32200,
+      "kind": "window"
+    },
+    {
+      "id": "w_1004_35500",
+      "wall": "h",
+      "coord": 30000,
+      "start": 35500,
+      "end": 36400,
+      "kind": "window"
+    },
+    {
+      "id": "w_1009_1000",
+      "wall": "v",
+      "coord": 0,
+      "start": 1000,
+      "end": 1900,
+      "kind": "window"
+    },
+    {
+      "id": "w_1009_3600",
+      "wall": "v",
+      "coord": 0,
+      "start": 3600,
+      "end": 4500,
+      "kind": "window"
+    },
+    {
+      "id": "w_1010_6500",
+      "wall": "v",
+      "coord": 0,
+      "start": 6500,
+      "end": 7400,
+      "kind": "window"
+    },
+    {
+      "id": "w_1010_9000",
+      "wall": "v",
+      "coord": 0,
+      "start": 9000,
+      "end": 9900,
+      "kind": "window"
+    },
+    {
+      "id": "w_1009_bottom",
+      "wall": "h",
+      "coord": 0,
+      "start": 3500,
+      "end": 4400,
+      "kind": "window"
+    },
+    {
+      "id": "w_1007_right",
+      "wall": "v",
+      "coord": 42000,
+      "start": 13000,
+      "end": 13900,
+      "kind": "window"
+    },
+    {
+      "id": "w_1005_right",
+      "wall": "v",
+      "coord": 42000,
+      "start": 8500,
+      "end": 9400,
+      "kind": "window"
+    },
+    {
+      "id": "w_1005_bottom",
+      "wall": "h",
+      "coord": 7000,
+      "start": 39500,
+      "end": 40400,
+      "kind": "window"
+    },
+    {
+      "id": "w_1006_bottom",
+      "wall": "h",
+      "coord": 7500,
+      "start": 35000,
+      "end": 35900,
+      "kind": "window"
+    },
+    {
+      "id": "w_hall_14000",
+      "wall": "h",
+      "coord": 0,
+      "start": 14000,
+      "end": 14900,
+      "kind": "window"
+    },
+    {
+      "id": "w_hall_24000",
+      "wall": "h",
+      "coord": 0,
+      "start": 24000,
+      "end": 24900,
+      "kind": "window"
+    }
+  ],
+  "stair_lift": {
+    "stair": {
+      "rect": [
+        15000,
+        0,
+        18000,
+        6000
+      ],
+      "direction": "vertical",
+      "flight_width": 1400,
+      "well": 0,
+      "landing_depth": 1200,
+      "riser_height": 150,
+      "tread_depth": 300,
+      "draw_arrows": true
+    },
+    "elevator": {
+      "rect": [
+        125,
+        19000,
+        3125,
+        22000
+      ],
+      "door_side": "right",
+      "door_width": 900
+    }
+  },
+  "metadata": {
+    "source": "Учебный чертёж типового офисного этажа (10-й этаж)",
+    "source_note": "Компоновка — по шаблону плана 10 этажа; размеры помещений — из таблицы 2.2 (a — ширина, h — глубина).",
+    "assumptions": [
+      "Габарит здания 42000 x 30000 мм задан по наиболее загруженному 13 этажу.",
+      "Прямоугольники помещений заданы по осевым линиям стен.",
+      "Наружные стены и перегородки 250 мм (как в примере 13 этажа).",
+      "is_workroom=true для офисов 1001–1007, 1009, 1010; серверная 1008 не входит в расчёт РМ.",
+      "Коридор 6.5 м объединён с холлом в единую зону (group=corridor)."
+    ]
+  },
+  "labels": {
+    "show_area": true,
+    "show_workplaces": false
+  }
+}
