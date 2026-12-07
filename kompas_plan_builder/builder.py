@@ -19,6 +19,7 @@ from .geometry import (
     LabelSpec,
     PlanGeometry,
     Rect,
+    SocketGeometry,
     StairGeometry,
     rect_union_grid,
     rect_union_loops,
@@ -37,6 +38,7 @@ SPDS_LAYOUT_STYLE = 103      # основная надпись по ГОСТ 21.
 
 LAYER_WALLS = "Стены"
 LAYER_STAIR = "Лестница_и_лифт"
+LAYER_SOCKETS = "Розетки"
 LAYER_DIMENSIONS = "Размеры_и_подписи"
 
 
@@ -573,6 +575,24 @@ def draw_elevator(document, elevator: ElevatorGeometry | None) -> None:
         document.ksLineSeg(*line, 2)
 
 
+def draw_sockets(document, sockets: Sequence[SocketGeometry],
+                 rules) -> None:
+    """Треугольники розеток RJ-45 на внутренних гранях стен."""
+    if not rules.enabled:
+        return
+    size = rules.symbol_size
+    half = size / 2.0
+    height = size * 0.8
+    for socket in sockets:
+        tx, ty = -socket.ny, socket.nx          # касательная вдоль стены
+        p1 = (socket.x + tx * half, socket.y + ty * half)
+        p2 = (socket.x - tx * half, socket.y - ty * half)
+        apex = (socket.x + socket.nx * height, socket.y + socket.ny * height)
+        document.ksLineSeg(p1[0], p1[1], p2[0], p2[1], 2)
+        document.ksLineSeg(p2[0], p2[1], apex[0], apex[1], 2)
+        document.ksLineSeg(apex[0], apex[1], p1[0], p1[1], 2)
+
+
 def draw_dimensions(document, dimensions: Sequence[DimensionSpec],
                     scale: float, text_height: float) -> None:
     for dimension in dimensions:
@@ -640,7 +660,8 @@ def build_once(config: FloorConfig, output_path: str | Path,
 
     views = drawing.ViewsAndLayersManager.Views
     view_object = views.ViewByNumber(view_number)
-    layers = make_layers(view_object, (LAYER_WALLS, LAYER_STAIR, LAYER_DIMENSIONS))
+    layers = make_layers(view_object, (LAYER_WALLS, LAYER_STAIR, LAYER_SOCKETS,
+                                      LAYER_DIMENSIONS))
 
     document.ksOpenView(view_number)
 
@@ -653,6 +674,9 @@ def build_once(config: FloorConfig, output_path: str | Path,
     document.ksLayer(layers[LAYER_STAIR])
     draw_stair(paper, plan.stair)
     draw_elevator(paper, plan.elevator)
+
+    document.ksLayer(layers[LAYER_SOCKETS])
+    draw_sockets(paper, plan.sockets, config.sockets)
 
     document.ksLayer(layers[LAYER_DIMENSIONS])
     draw_dimensions(paper, plan.dimensions, config.scale,

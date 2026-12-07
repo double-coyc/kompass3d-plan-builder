@@ -157,6 +157,15 @@ class ElevatorGeometry:
 
 
 @dataclass
+class SocketGeometry:
+    room_id: str
+    x: float
+    y: float
+    nx: float
+    ny: float
+
+
+@dataclass
 class PlanGeometry:
     config: FloorConfig
     bounds: Bounds
@@ -165,6 +174,7 @@ class PlanGeometry:
     stair: StairGeometry | None
     elevator: ElevatorGeometry | None
     labels: list[LabelSpec]
+    sockets: list[SocketGeometry] = field(default_factory=list)
 
 
 # ---------------------------------------------------------------------------
@@ -858,6 +868,104 @@ def build_labels(config: FloorConfig) -> list[LabelSpec]:
 # ---------------------------------------------------------------------------
 # Полная геометрия и проверки
 # ---------------------------------------------------------------------------
+def _subtract_span(span: tuple[float, float],
+                   cuts: Sequence[tuple[float, float]]) -> list[tuple[float, float]]:
+    """Вычитает интервалы из отрезка (локальный аналог builder.subtract)."""
+    spans = [span]
+    for cut_lo, cut_hi in cuts:
+        next_spans: list[tuple[float, float]] = []
+        for lo, hi in spans:
+            if cut_hi <= lo or cut_lo >= hi:
+                next_spans.append((lo, hi))
+                continue
+            if cut_lo > lo:
+                next_spans.append((lo, cut_lo))
+            if cut_hi < hi:
+                next_spans.append((cut_hi, hi))
+        spans = next_spans
+    return spans
+
+
+def build_socket_geometry(config: FloorConfig) -> list[SocketGeometry]:
+    """Расставляет розетки RJ-45 по периметру кабинетов.
+
+    Количество — по формуле из задания (одна розетка на рабочее место),
+    точки распределяются равномерно по внутренним граням стен, двери и
+    углы обходятся с отступом ``sockets.edge_margin``.
+    """
+    from .schema import workplaces_for_room
+
+    if not config.sockets.enabled or not config.rooms:
+        return []
+    bounds = Bounds.from_rooms(config.rooms)
+    margin = config.sockets.edge_margin
+    result: list[SocketGeometry] = []
+
+    for room in config.rooms:
+        _, count = workplaces_for_room(config, room)
+        if count <= 0:
+            continue
+        rect = room.rect
+        half_ext = config.walls.external / 2.0
+        half_par = config.walls.partition / 2.0
+        left = half_ext if abs(rect.x1 - bounds.x_min) < 1e-6 else half_par
+        right = half_ext if abs(rect.x2 - bounds.x_max) < 1e-6 else half_par
+        bottom = half_ext if abs(rect.y1 - bounds.y_min) < 1e-6 else half_par
+        top = half_ext if abs(rect.y2 - bounds.y_max) < 1e-6 else half_par
+
+        inner_x1, inner_y1 = rect.x1 + left, rect.y1 + bottom
+        inner_x2, inner_y2 = rect.x2 - right, rect.y2 - top
+        # axis, линия стены (центр), грань, начало, конец, внутренняя нормаль
+        sides = [
+            ("h", rect.y1, inner_y1, inner_x1, inner_x2, 0.0, 1.0),
+            ("v", rect.x2, inner_x2, inner_y1, inner_y2, -1.0, 0.0),
+            ("h", rect.y2, inner_y2, inner_x1, inner_x2, 0.0, -1.0),
+            ("v", rect.x1, inner_x1, inner_y1, inner_y2, 1.0, 0.0),
+        ]
+
+        segments: list[tuple[float, float, float, float, float, float, float]] = []
+        for axis, wall_coord, coord, start, end, nx, ny in sides:
+            cuts: list[tuple[float, float]] = []
+            for opening in config.openings:
+                if opening.kind != "door" or opening.wall != axis:
+                    continue
+                if abs(opening.coord - wall_coord) > 1e-6:
+                    continue
+                lo = max(start, opening.start)
+                hi = min(end, opening.end)
+                if hi > lo:
+                    cuts.append((lo - margin, hi + margin))
+            for lo, hi in _subtract_span((start + margin, end - margin), cuts):
+                if hi - lo <= 1.0:
+                    continue
+                if axis == "h":
+                    segments.append((lo, coord, hi, coord, hi - lo, nx, ny))
+                else:
+                    segments.append((coord, lo, coord, hi, hi - lo, nx, ny))
+
+        total = sum(segment[4] for segment in segments)
+        if total <= 0.0:
+            continue
+        for index in range(count):
+            distance = (index + 0.5) * total / count
+            placed = False
+            for x1, y1, x2, y2, length, nx, ny in segments:
+                if distance <= length:
+                    ratio = distance / length
+                    result.append(SocketGeometry(
+                        room_id=room.id,
+                        x=x1 + (x2 - x1) * ratio,
+                        y=y1 + (y2 - y1) * ratio,
+                        nx=nx, ny=ny,
+                    ))
+                    placed = True
+                    break
+                distance -= length
+            if not placed:
+                continue
+    return result
+
+
 def build_plan_geometry(config: FloorConfig) -> PlanGeometry:
     bounds = Bounds.from_rooms(config.rooms)
     walls = build_wall_geometry(config)
@@ -869,6 +977,7 @@ def build_plan_geometry(config: FloorConfig) -> PlanGeometry:
         stair=build_stair_geometry(config),
         elevator=build_elevator_geometry(config),
         labels=build_labels(config),
+        sockets=build_socket_geometry(config),
     )
 
 

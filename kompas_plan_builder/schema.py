@@ -289,6 +289,14 @@ class WorkplaceRules:
 
 
 @dataclass
+class SocketRules:
+    """Параметры расстановки телекоммуникационных розеток RJ-45."""
+    enabled: bool = True
+    symbol_size: float = 300.0     # сторона треугольника, мм модели
+    edge_margin: float = 400.0     # отступ от углов и дверных проёмов, мм
+
+
+@dataclass
 class Room:
     id: str
     name: str
@@ -383,6 +391,7 @@ class FloorConfig:
     view: View = field(default_factory=View)
     walls: Walls = field(default_factory=Walls)
     workplace: WorkplaceRules = field(default_factory=WorkplaceRules)
+    sockets: SocketRules = field(default_factory=SocketRules)
     dimensions: Dimensions = field(default_factory=Dimensions)
     labels: LabelsConfig = field(default_factory=LabelsConfig)
     rooms: list[Room] = field(default_factory=list)
@@ -515,6 +524,22 @@ class FloorConfig:
                              "workplace.workplaces_per_group", default=2, positive=True),
                 2,
             ),
+        )
+
+        sock_raw = guard("sockets", lambda: _dict(data.get("sockets"), "sockets"), {})
+        sockets = SocketRules(
+            enabled=guard("sockets.enabled",
+                          lambda: _bool(sock_raw.get("enabled", True), "sockets.enabled",
+                                        default=True),
+                          True),
+            symbol_size=guard("sockets.symbol_size",
+                              lambda: _num(sock_raw.get("symbol_size", 300.0),
+                                           "sockets.symbol_size", default=300.0, positive=True),
+                              300.0),
+            edge_margin=guard("sockets.edge_margin",
+                              lambda: _num(sock_raw.get("edge_margin", 400.0),
+                                           "sockets.edge_margin", default=400.0, positive=True),
+                              400.0),
         )
 
         dims_raw = guard("dimensions", lambda: _dict(data.get("dimensions"), "dimensions"), {})
@@ -701,8 +726,8 @@ class FloorConfig:
             project=project, floor=floor, units=units,
             scale_denominator=scale_denominator, floor_height=floor_height,
             sheet=sheet, view=view, walls=walls, workplace=workplace,
-            dimensions=dimensions, labels=labels, rooms=rooms, openings=openings,
-            stair_lift=stair_lift, metadata=metadata,
+            sockets=sockets, dimensions=dimensions, labels=labels,
+            rooms=rooms, openings=openings, stair_lift=stair_lift, metadata=metadata,
         )
 
 
@@ -902,7 +927,15 @@ def workplaces_for_room(config: FloorConfig, room: Room) -> tuple[int, int]:
     n_max = int(room.rect.area_m2 // config.workplace.area_per_workplace_m2)
     if config.workplace.workplaces_per_group <= 0:
         return n_max, 0
-    return n_max, n_max // config.workplace.workplaces_per_group
+    # Коэффициент из задания: < 80 м² — 2, > 130 м² — 4, иначе 3.
+    area = room.rect.area_m2
+    if area < 80.0:
+        k = 2
+    elif area > 130.0:
+        k = 4
+    else:
+        k = 3
+    return n_max, int(area // (config.workplace.area_per_workplace_m2 * k))
 
 
 def load_config(path: str | Path) -> FloorConfig:

@@ -91,6 +91,8 @@ def calculation_report(config: FloorConfig) -> dict[str, Any]:
     workroom_area = 0.0
     n_max_total = 0
     rm_total = 0
+    sockets_total = 0
+    ports_total = 0
     workrooms_count = 0
 
     for room in config.rooms:
@@ -102,6 +104,8 @@ def calculation_report(config: FloorConfig) -> dict[str, Any]:
             workroom_area += area_m2
             n_max_total += n_max
             rm_total += rm
+            sockets_total += rm
+            ports_total += rm * 2
         rooms.append({
             "id": room.id,
             "name": room.name,
@@ -112,6 +116,8 @@ def calculation_report(config: FloorConfig) -> dict[str, Any]:
             "area_m2": round(area_m2, 2),
             "N_max": n_max,
             "RM": rm,
+            "sockets": rm,
+            "ports": rm * 2,
         })
 
     report: dict[str, Any] = {
@@ -121,7 +127,9 @@ def calculation_report(config: FloorConfig) -> dict[str, Any]:
         "scale": config.scale_text,
         "formula": {
             "N_max": "floor(area_m2 / area_per_workplace_m2)",
-            "RM": "floor(N_max / workplaces_per_group)",
+            "RM": "floor(area_m2 / (area_per_workplace_m2 * k)), "
+                  "k = 2 при S < 80, 4 при S > 130, иначе 3",
+            "sockets": "1 сдвоенная розетка RJ-45 (2 порта) на рабочее место",
         },
         "workplace_rules": {
             "area_per_workplace_m2": config.workplace.area_per_workplace_m2,
@@ -135,6 +143,8 @@ def calculation_report(config: FloorConfig) -> dict[str, Any]:
             "workroom_area_m2": round(workroom_area, 2),
             "N_max_total": n_max_total,
             "RM_total": rm_total,
+            "sockets_total": sockets_total,
+            "ports_total": ports_total,
         },
     }
 

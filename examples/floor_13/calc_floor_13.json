@@ -5,7 +5,8 @@
   "scale": "1:100",
   "formula": {
     "N_max": "floor(area_m2 / area_per_workplace_m2)",
-    "RM": "floor(N_max / workplaces_per_group)"
+    "RM": "floor(area_m2 / (area_per_workplace_m2 * k)), k = 2 при S < 80, 4 при S > 130, иначе 3",
+    "sockets": "1 сдвоенная розетка RJ-45 (2 порта) на рабочее место"
   },
   "workplace_rules": {
     "area_per_workplace_m2": 4.5,
@@ -29,7 +30,9 @@
       ],
       "area_m2": 58.5,
       "N_max": 13,
-      "RM": 6
+      "RM": 6,
+      "sockets": 6,
+      "ports": 12
     },
     {
       "id": "office_2",
@@ -48,7 +51,9 @@
       ],
       "area_m2": 58.5,
       "N_max": 13,
-      "RM": 6
+      "RM": 6,
+      "sockets": 6,
+      "ports": 12
     },
     {
       "id": "office_3",
@@ -67,7 +72,9 @@
       ],
       "area_m2": 58.5,
       "N_max": 13,
-      "RM": 6
+      "RM": 6,
+      "sockets": 6,
+      "ports": 12
     },
     {
       "id": "office_4",
@@ -86,7 +93,9 @@
       ],
       "area_m2": 58.5,
       "N_max": 13,
-      "RM": 6
+      "RM": 6,
+      "sockets": 6,
+      "ports": 12
     },
     {
       "id": "office_5",
@@ -105,7 +114,9 @@
       ],
       "area_m2": 33.0,
       "N_max": 7,
-      "RM": 3
+      "RM": 3,
+      "sockets": 3,
+      "ports": 6
     },
     {
       "id": "office_8",
@@ -124,7 +135,9 @@
       ],
       "area_m2": 33.0,
       "N_max": 7,
-      "RM": 3
+      "RM": 3,
+      "sockets": 3,
+      "ports": 6
     },
     {
       "id": "office_7",
@@ -143,7 +156,9 @@
       ],
       "area_m2": 33.0,
       "N_max": 7,
-      "RM": 3
+      "RM": 3,
+      "sockets": 3,
+      "ports": 6
     },
     {
       "id": "office_6",
@@ -162,7 +177,9 @@
       ],
       "area_m2": 33.0,
       "N_max": 7,
-      "RM": 3
+      "RM": 3,
+      "sockets": 3,
+      "ports": 6
     },
     {
       "id": "toilet",
@@ -181,7 +198,9 @@
       ],
       "area_m2": 12.0,
       "N_max": 0,
-      "RM": 0
+      "RM": 0,
+      "sockets": 0,
+      "ports": 0
     },
     {
       "id": "office_9",
@@ -200,7 +219,9 @@
       ],
       "area_m2": 68.0,
       "N_max": 15,
-      "RM": 7
+      "RM": 7,
+      "sockets": 7,
+      "ports": 14
     },
     {
       "id": "office_10",
@@ -219,7 +240,9 @@
       ],
       "area_m2": 68.0,
       "N_max": 15,
-      "RM": 7
+      "RM": 7,
+      "sockets": 7,
+      "ports": 14
     },
     {
       "id": "corridor",
@@ -238,7 +261,9 @@
       ],
       "area_m2": 273.0,
       "N_max": 0,
-      "RM": 0
+      "RM": 0,
+      "sockets": 0,
+      "ports": 0
     },
     {
       "id": "hall",
@@ -257,7 +282,9 @@
       ],
       "area_m2": 221.0,
       "N_max": 0,
-      "RM": 0
+      "RM": 0,
+      "sockets": 0,
+      "ports": 0
     },
     {
       "id": "office5_niche",
@@ -276,7 +303,9 @@
       ],
       "area_m2": 6.0,
       "N_max": 0,
-      "RM": 0
+      "RM": 0,
+      "sockets": 0,
+      "ports": 0
     },
     {
       "id": "toilet_vestibule",
@@ -295,7 +324,9 @@
       ],
       "area_m2": 4.5,
       "N_max": 0,
-      "RM": 0
+      "RM": 0,
+      "sockets": 0,
+      "ports": 0
     }
   ],
   "totals": {
@@ -304,7 +335,9 @@
     "total_area_m2": 1018.5,
     "workroom_area_m2": 502.0,
     "N_max_total": 110,
-    "RM_total": 50
+    "RM_total": 50,
+    "sockets_total": 50,
+    "ports_total": 100
   },
   "stair": {
     "required_steps": 24,

@@ -25,6 +25,11 @@
     "area_per_workplace_m2": 4.5,
     "workplaces_per_group": 2
   },
+  "sockets": {
+    "enabled": true,
+    "symbol_size": 300,
+    "edge_margin": 400
+  },
   "dimensions": {
     "overall": true,
     "chain": true,
