@@ -37,6 +37,7 @@ CUSTOM_FORMAT = 6
 SPDS_LAYOUT_STYLE = 103      # основная надпись по ГОСТ 21.501
 
 LAYER_WALLS = "Стены"
+LAYER_OPENINGS = "Окна_и_двери"
 LAYER_STAIR = "Лестница_и_лифт"
 LAYER_SOCKETS = "Розетки"
 LAYER_DIMENSIONS = "Размеры_и_подписи"
@@ -516,6 +517,11 @@ def draw_wall_union(document, plan: PlanGeometry, config) -> None:
         for first, second in zip(loop, list(loop[1:]) + [loop[0]]):
             document.ksLineSeg(first[0], first[1], second[0], second[1], 1)
 
+
+def draw_openings(document, plan: PlanGeometry, config) -> None:
+    """Двери и окна на отдельном слое поверх вырезанных проёмов."""
+    thickness = config.walls.external
+
     for opening in plan.walls.external_openings:
         if opening.kind == "door":
             draw_door(document, opening, thickness)
@@ -648,8 +654,6 @@ def build_once(config: FloorConfig, output_path: str | Path,
     # Геометрия переводится в миллиметры листа, поэтому вид создаётся 1:1.
     view_param.scale_ = 1.0
     title = config.view.title or f"План {config.floor} этажа"
-    if walls_only:
-        title = f"{title} — стены"
     view_param.name = title
     result = document.ksCreateSheetView(view_param, 0)
     if isinstance(result, (tuple, list)):
@@ -663,10 +667,11 @@ def build_once(config: FloorConfig, output_path: str | Path,
 
     views = drawing.ViewsAndLayersManager.Views
     view_object = views.ViewByNumber(view_number)
-    layer_names = ((LAYER_WALLS,) if walls_only else
-                   (LAYER_WALLS, LAYER_STAIR, LAYER_SOCKETS, LAYER_DIMENSIONS))
+    layer_names = ((LAYER_WALLS, LAYER_OPENINGS) if walls_only else
+                   (LAYER_WALLS, LAYER_OPENINGS, LAYER_STAIR,
+                    LAYER_SOCKETS, LAYER_DIMENSIONS))
     if walls_only and include_stair:
-        layer_names = (LAYER_WALLS, LAYER_STAIR)
+        layer_names = (LAYER_WALLS, LAYER_OPENINGS, LAYER_STAIR)
     layers = make_layers(view_object, layer_names)
 
     document.ksOpenView(view_number)
@@ -676,6 +681,9 @@ def build_once(config: FloorConfig, output_path: str | Path,
 
     document.ksLayer(layers[LAYER_WALLS])
     draw_wall_union(paper, plan, config)
+
+    document.ksLayer(layers[LAYER_OPENINGS])
+    draw_openings(paper, plan, config)
 
     if walls_only:
         if include_stair:

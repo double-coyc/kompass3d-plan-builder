@@ -5,7 +5,7 @@
 существующий файл, очищается слой «Размеры_и_подписи» и заново заполняется:
   * номера помещений 1001…1010 и подпись «Туалет»;
   * по каждому помещению — ширина и глубина, значения в метрах;
-  * габаритные размеры 39 и 30 м внутри плана.
+  * габаритные размеры 42 и 30 м внутри плана.
 
 Схема повторяет образец 13этаж(18в)Ткачёв.cdw:
   * номер помещения — по центру, чуть выше размерной линии ширины;
@@ -15,6 +15,7 @@
 """
 from __future__ import annotations
 
+import sys
 from pathlib import Path
 
 from kompas_plan_builder import builder as B
@@ -22,7 +23,8 @@ from kompas_plan_builder.schema import load_config
 
 HERE = Path(__file__).resolve().parent
 CONFIG = HERE / "floor_10_sketch.json"
-TARGET = HERE / "plan_floor_10_walls.cdw"
+TARGET = (Path(sys.argv[1]).resolve() if len(sys.argv) > 1
+          else HERE / "plan_floor_10.cdw")
 
 WALL_HALF = 125.0          # половина толщины стены, мм
 NUMBER_HEIGHT = 6.0        # параметр ksText: фактическая высота 8,86 мм
@@ -83,7 +85,12 @@ def main() -> int:
         raise SystemExit("Не найден слой «Размеры_и_подписи»")
 
     # --- очистить прежние размеры и подписи ---
-    for obj in layer.GetLayerObjects(0) or ():
+    existing = layer.GetLayerObjects(0)
+    if existing is None:
+        existing = []
+    elif not isinstance(existing, tuple):
+        existing = [existing]
+    for obj in existing:
         obj.Delete()
     view_object.Update()
 
@@ -139,7 +146,7 @@ def main() -> int:
                depth_line_x, fmt_m(height))
 
     # --- габариты ---
-    line_h(WALL_HALF, 39000.0 - WALL_HALF, OVERALL_Y, "39")
+    line_h(WALL_HALF, 42000.0 - WALL_HALF, OVERALL_Y, "42")
     line_v(WALL_HALF, 30000.0 - WALL_HALF, OVERALL_X, "30")
 
     document.ksOpenView(0)
