@@ -618,7 +618,8 @@ def draw_title(document, config: FloorConfig, plan: PlanGeometry,
 # ---------------------------------------------------------------------------
 def build_once(config: FloorConfig, output_path: str | Path,
                plan: PlanGeometry, view: ViewPlacement,
-               visible: bool = True):
+               visible: bool = True, walls_only: bool = False,
+               include_stair: bool = False):
     # КОМПАС разрешает относительные пути от своей текущей папки
     # (обычно «Документы»), поэтому в API передаём только абсолютный путь.
     output_path = Path(output_path).resolve()
@@ -647,6 +648,8 @@ def build_once(config: FloorConfig, output_path: str | Path,
     # Геометрия переводится в миллиметры листа, поэтому вид создаётся 1:1.
     view_param.scale_ = 1.0
     title = config.view.title or f"План {config.floor} этажа"
+    if walls_only:
+        title = f"{title} — стены"
     view_param.name = title
     result = document.ksCreateSheetView(view_param, 0)
     if isinstance(result, (tuple, list)):
@@ -660,8 +663,11 @@ def build_once(config: FloorConfig, output_path: str | Path,
 
     views = drawing.ViewsAndLayersManager.Views
     view_object = views.ViewByNumber(view_number)
-    layers = make_layers(view_object, (LAYER_WALLS, LAYER_STAIR, LAYER_SOCKETS,
-                                      LAYER_DIMENSIONS))
+    layer_names = ((LAYER_WALLS,) if walls_only else
+                   (LAYER_WALLS, LAYER_STAIR, LAYER_SOCKETS, LAYER_DIMENSIONS))
+    if walls_only and include_stair:
+        layer_names = (LAYER_WALLS, LAYER_STAIR)
+    layers = make_layers(view_object, layer_names)
 
     document.ksOpenView(view_number)
 
@@ -671,19 +677,25 @@ def build_once(config: FloorConfig, output_path: str | Path,
     document.ksLayer(layers[LAYER_WALLS])
     draw_wall_union(paper, plan, config)
 
-    document.ksLayer(layers[LAYER_STAIR])
-    draw_stair(paper, plan.stair)
-    draw_elevator(paper, plan.elevator)
+    if walls_only:
+        if include_stair:
+            document.ksLayer(layers[LAYER_STAIR])
+            draw_stair(paper, plan.stair)
+            draw_elevator(paper, plan.elevator)
+    else:
+        document.ksLayer(layers[LAYER_STAIR])
+        draw_stair(paper, plan.stair)
+        draw_elevator(paper, plan.elevator)
 
-    document.ksLayer(layers[LAYER_SOCKETS])
-    draw_sockets(paper, plan.sockets, config.sockets)
+        document.ksLayer(layers[LAYER_SOCKETS])
+        draw_sockets(paper, plan.sockets, config.sockets)
 
-    document.ksLayer(layers[LAYER_DIMENSIONS])
-    draw_dimensions(paper, plan.dimensions, config.scale,
-                    config.dimensions.text_height)
-    for label in plan.labels:
-        draw_label(paper, label, config.scale)
-    draw_title(paper, config, plan, view)
+        document.ksLayer(layers[LAYER_DIMENSIONS])
+        draw_dimensions(paper, plan.dimensions, config.scale,
+                        config.dimensions.text_height)
+        for label in plan.labels:
+            draw_label(paper, label, config.scale)
+        draw_title(paper, config, plan, view)
     fill_stamp(drawing, config)
 
     document.ksOpenView(0)
@@ -707,6 +719,8 @@ def build_with_retries(
     visible: bool = True,
     retries: int = 1,
     log_path: str | Path | None = None,
+    walls_only: bool = False,
+    include_stair: bool = False,
 ):
     """Собирает чертёж, делая не более ``retries`` повторных попыток.
 
@@ -725,7 +739,8 @@ def build_with_retries(
     for attempt in range(1, attempts + 1):
         logger.info("--- Попытка %d из %d ---", attempt, attempts)
         try:
-            return build_once(config, output_path, plan, view, visible)
+            return build_once(config, output_path, plan, view, visible, walls_only,
+                              include_stair)
         except Exception as exc:  # noqa: BLE001 - нужен полный traceback в лог
             last_error = exc
             logger.exception("Попытка %d из %d завершилась ошибкой", attempt, attempts)

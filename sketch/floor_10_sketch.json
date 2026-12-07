@@ -1,0 +1,317 @@
+{
+  "schema_version": 1,
+  "project": "Офисный этаж (10 этаж)",
+  "floor": 10,
+  "units": "mm",
+  "scale": "1:100",
+  "floor_height": 3500,
+  "sheet": {
+    "format": "A2",
+    "orientation": "landscape"
+  },
+  "view": {
+    "title": "План 10 этажа"
+  },
+  "walls": {
+    "external": 250,
+    "partition": 250,
+    "door_width": 900
+  },
+  "workplace": {
+    "area_per_workplace_m2": 4.5,
+    "workplaces_per_group": 2
+  },
+  "sockets": {
+    "enabled": false
+  },
+  "dimensions": {
+    "overall": false,
+    "chain": false,
+    "overall_gap": 1500,
+    "chain_gap": 3300,
+    "text_height": 3.5
+  },
+  "labels": {
+    "show_area": false,
+    "show_workplaces": false
+  },
+  "rooms": [
+    {
+      "id": "office_1",
+      "name": "Кабинет 1",
+      "number": "1001",
+      "kind": "room",
+      "rect": [
+        0,
+        23000,
+        11000,
+        30000
+      ],
+      "is_workroom": true
+    },
+    {
+      "id": "office_2",
+      "name": "Кабинет 2",
+      "number": "1002",
+      "kind": "room",
+      "rect": [
+        11000,
+        24000,
+        20000,
+        30000
+      ],
+      "is_workroom": true
+    },
+    {
+      "id": "office_3",
+      "name": "Кабинет 3",
+      "number": "1003",
+      "kind": "room",
+      "rect": [
+        20000,
+        24500,
+        28000,
+        30000
+      ],
+      "is_workroom": true
+    },
+    {
+      "id": "office_4",
+      "name": "Кабинет 4",
+      "number": "1004",
+      "kind": "room",
+      "rect": [
+        28000,
+        25000,
+        35000,
+        30000
+      ],
+      "is_workroom": true
+    },
+    {
+      "id": "office_5",
+      "name": "Кабинет 5",
+      "number": "1005",
+      "kind": "room",
+      "rect": [
+        35000,
+        25000,
+        39000,
+        30000
+      ],
+      "is_workroom": true
+    },
+    {
+      "id": "office_10",
+      "name": "Кабинет 10",
+      "number": "1010",
+      "kind": "room",
+      "rect": [
+        0,
+        0,
+        8000,
+        5500
+      ],
+      "is_workroom": true
+    },
+    {
+      "id": "office_9",
+      "name": "Кабинет 9",
+      "number": "1009",
+      "kind": "room",
+      "rect": [
+        0,
+        5500,
+        8000,
+        11000
+      ],
+      "is_workroom": true
+    },
+    {
+      "id": "office_8",
+      "name": "Кабинет 8",
+      "number": "1008",
+      "kind": "room",
+      "rect": [
+        24000,
+        7500,
+        28000,
+        12000
+      ],
+      "is_workroom": true
+    },
+    {
+      "id": "office_7",
+      "name": "Кабинет 7",
+      "number": "1007",
+      "kind": "room",
+      "rect": [
+        28000,
+        7500,
+        32000,
+        12000
+      ],
+      "is_workroom": true
+    },
+    {
+      "id": "office_6",
+      "name": "Кабинет 6",
+      "number": "1006",
+      "kind": "room",
+      "rect": [
+        32000,
+        7500,
+        36000,
+        12000
+      ],
+      "is_workroom": true
+    },
+    {
+      "id": "toilet",
+      "name": "Санузел",
+      "kind": "service",
+      "label": [
+        "Туалет"
+      ],
+      "rect": [
+        36000,
+        7500,
+        39000,
+        11500
+      ],
+      "is_workroom": false
+    },
+    {
+      "id": "hall_leg",
+      "name": "Холл",
+      "kind": "hall",
+      "group": "corridor",
+      "rect": [
+        8000,
+        0,
+        20500,
+        7500
+      ]
+    },
+    {
+      "id": "hall_sw",
+      "name": "Холл",
+      "kind": "hall",
+      "group": "corridor",
+      "rect": [
+        8000,
+        7500,
+        24000,
+        11000
+      ]
+    },
+    {
+      "id": "hall_mid",
+      "name": "Холл",
+      "kind": "hall",
+      "group": "corridor",
+      "rect": [
+        0,
+        11000,
+        24000,
+        23000
+      ]
+    },
+    {
+      "id": "hall_under_2",
+      "name": "Холл",
+      "kind": "hall",
+      "group": "corridor",
+      "rect": [
+        11000,
+        23000,
+        20000,
+        24000
+      ]
+    },
+    {
+      "id": "hall_under_3",
+      "name": "Холл",
+      "kind": "hall",
+      "group": "corridor",
+      "rect": [
+        20000,
+        23000,
+        28000,
+        24500
+      ]
+    },
+    {
+      "id": "hall_under_45",
+      "name": "Холл",
+      "kind": "hall",
+      "group": "corridor",
+      "rect": [
+        28000,
+        23000,
+        39000,
+        25000
+      ]
+    },
+    {
+      "id": "hall_ne",
+      "name": "Холл",
+      "kind": "hall",
+      "group": "corridor",
+      "rect": [
+        24000,
+        12000,
+        39000,
+        23000
+      ]
+    },
+    {
+      "id": "hall_ne_toilet",
+      "name": "Холл",
+      "kind": "hall",
+      "group": "corridor",
+      "rect": [
+        36000,
+        11500,
+        39000,
+        12000
+      ]
+    }
+  ],
+  "openings": [],
+  "stair_lift": {
+    "stair": {
+      "rect": [
+        15000,
+        500,
+        19500,
+        6500
+      ],
+      "direction": "vertical",
+      "flight_width": 1400,
+      "well": 0,
+      "landing_depth": 1200,
+      "riser_height": 150,
+      "tread_depth": 300,
+      "draw_arrows": true
+    },
+    "elevator": {
+      "rect": [
+        35500,
+        16500,
+        38875,
+        19500
+      ],
+      "door_side": "left",
+      "door_width": 900
+    }
+  },
+  "metadata": {
+    "assumptions": [
+      "Г-образная форма: правое крыло x 0..39000, y 7500..30000; левая нога x 0..20500, y 0..7500.",
+      "Габарит 39000 x 30000 мм: 11+9+8+7+4 = 39000 по ширине.",
+      "Холл собран из прямоугольников с group=corridor, внутренних перегородок в нём нет.",
+      "Двери и окна не заданы: чертёж только стен."
+    ]
+  }
+}

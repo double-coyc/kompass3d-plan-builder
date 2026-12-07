@@ -15,7 +15,7 @@ class TestSockets(unittest.TestCase):
         self.sockets = build_socket_geometry(self.config)
 
     def test_floor_13_sockets(self):
-        # Таблица 2.3 методички: 1301–1304 по 6, 1305–1308 по 3, 1309–1310 по 7.
+        # Ожидаемые РМ: 1301–1304 по 6, 1305–1308 по 3, 1309–1310 по 7.
         self.assertEqual(len(self.sockets), 50)
         by_room: dict[str, int] = {}
         for socket in self.sockets:

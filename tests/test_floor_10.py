@@ -13,8 +13,8 @@ class TestFloor10(unittest.TestCase):
             self.skipTest("Файл примера не найден")
         self.config = load_config(example)
 
-    def test_workplaces_match_table_2_2(self):
-        # Таблица 2.2: 8, 6, 4, 3, 2, 2, 2, серверная 0, 4, 4 = 35.
+    def test_workplaces_match_expected(self):
+        # Ожидаемые РМ: 8, 6, 4, 3, 2, 2, 2, серверная 0, 4, 4 = 35.
         expected = {
             "office_1": 8, "office_2": 6, "office_3": 4, "office_4": 3,
             "office_5": 2, "office_6": 2, "office_7": 2, "server_8": 0,

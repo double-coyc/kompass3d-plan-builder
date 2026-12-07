@@ -267,6 +267,8 @@ def cmd_build(args: argparse.Namespace) -> int:
             visible=not args.hidden,
             retries=args.retries,
             log_path=log_path,
+            walls_only=args.walls_only,
+            include_stair=args.with_stair,
         )
     except BuildError as exc:
         LOGGER.error("%s", exc)
@@ -325,6 +327,11 @@ def build_parser() -> argparse.ArgumentParser:
     build.add_argument("--hidden", action="store_true", help="не показывать окно КОМПАС")
     build.add_argument("--dry-run", action="store_true",
                        help="только валидация и отчёты, без запуска КОМПАС")
+    build.add_argument("--walls-only", action="store_true",
+                       help="вывести только слой «Стены» (без лестницы, "
+                            "розеток, размеров и подписей)")
+    build.add_argument("--with-stair", action="store_true",
+                       help="в режиме --walls-only добавить слой «Лестница_и_лифт»")
     build.set_defaults(func=cmd_build)
 
     preview = subparsers.add_parser("preview", help="построить SVG-превью без КОМПАС")
