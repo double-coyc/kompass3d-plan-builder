@@ -7,7 +7,7 @@
   * по каждому помещению — ширина и глубина, значения в метрах;
   * габаритные размеры 42 и 30 м внутри плана.
 
-Схема повторяет образец 13этаж(18в)Ткачёв.cdw:
+Схема повторяет образец 13этаж(18в)Иванов.cdw:
   * номер помещения — по центру, чуть выше размерной линии ширины;
   * ширина — горизонтальная размерная линия на 42 % высоты помещения;
   * глубина — вертикальная размерная линия на 38 % ширины, текст слева;
@@ -22,11 +22,13 @@ from kompas_plan_builder import builder as B
 from kompas_plan_builder.schema import load_config
 
 HERE = Path(__file__).resolve().parent
-CONFIG = HERE / "floor_10_sketch.json"
 TARGET = (Path(sys.argv[1]).resolve() if len(sys.argv) > 1
           else HERE / "plan_floor_10.cdw")
+# Второй аргумент — конфиг этажа (по умолчанию 10-й этаж).
+CONFIG = (Path(sys.argv[2]).resolve() if len(sys.argv) > 2
+          else HERE / "floor_10_sketch.json")
 
-WALL_HALF = 125.0          # половина толщины стены, мм
+WALL_HALF = 150.0          # половина толщины стены, мм
 NUMBER_HEIGHT = 6.0        # параметр ksText: фактическая высота 8,86 мм
 SERVICE_HEIGHT = 3.5       # параметр ksText: фактическая высота 5,17 мм
 DIM_HEIGHT = 3.5           # параметр ksText: фактическая высота 5,17 мм
@@ -37,9 +39,10 @@ DEPTH_LINE_RATIO = 0.376   # положение линии глубины по �
 NUMBER_OFFSET = 900.0      # номер над размерной линией ширины, мм модели
 VALUE_OFFSET = 250.0       # текст ширины над линией, мм модели
 
-# Габаритные размеры (внутри плана, как в образце).
-OVERALL_Y = 15000.0        # горизонтальная размерная линия в холле
-OVERALL_X = 10000.0        # вертикальная размерная линия в холле/кабинете 1
+# Габаритные размеры (внутри плана, как в образце). Положение линий можно
+# переопределить аргументами: annotate.py <файл> <конфиг> <OVERALL_Y> <OVERALL_X>.
+OVERALL_Y = float(sys.argv[3]) if len(sys.argv) > 3 else 15000.0
+OVERALL_X = float(sys.argv[4]) if len(sys.argv) > 4 else 10000.0
 
 
 def find_document(app7, target: Path):

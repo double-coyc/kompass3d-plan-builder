@@ -1,0 +1,352 @@
+{
+  "project": "Офисный этаж (8 этаж)",
+  "floor": 8,
+  "units": "mm",
+  "scale": "1:100",
+  "formula": {
+    "N_max": "floor(area_m2 / area_per_workplace_m2)",
+    "RM": "floor(area_m2 / (area_per_workplace_m2 * k)), k = 2 при S < 80, 4 при S > 130, иначе 3",
+    "sockets": "1 сдвоенная розетка RJ-45 (2 порта) на рабочее место"
+  },
+  "workplace_rules": {
+    "area_per_workplace_m2": 4.5,
+    "workplaces_per_group": 2
+  },
+  "rooms": [
+    {
+      "id": "office_1",
+      "name": "Кабинет 1",
+      "kind": "room",
+      "is_workroom": true,
+      "rect_mm": [
+        0.0,
+        22500.0,
+        10000.0,
+        30000.0
+      ],
+      "size_m": [
+        10.0,
+        7.5
+      ],
+      "area_m2": 75.0,
+      "N_max": 16,
+      "RM": 8,
+      "sockets": 8,
+      "ports": 16
+    },
+    {
+      "id": "office_2",
+      "name": "Кабинет 2",
+      "kind": "room",
+      "is_workroom": true,
+      "rect_mm": [
+        10000.0,
+        23500.0,
+        18000.0,
+        30000.0
+      ],
+      "size_m": [
+        8.0,
+        6.5
+      ],
+      "area_m2": 52.0,
+      "N_max": 11,
+      "RM": 5,
+      "sockets": 5,
+      "ports": 10
+    },
+    {
+      "id": "office_8",
+      "name": "Кабинет 8",
+      "kind": "room",
+      "is_workroom": true,
+      "rect_mm": [
+        21000.0,
+        11500.0,
+        27000.0,
+        15500.0
+      ],
+      "size_m": [
+        6.0,
+        4.0
+      ],
+      "area_m2": 24.0,
+      "N_max": 5,
+      "RM": 2,
+      "sockets": 2,
+      "ports": 4
+    },
+    {
+      "id": "office_7",
+      "name": "Кабинет 7",
+      "kind": "room",
+      "is_workroom": true,
+      "rect_mm": [
+        27000.0,
+        11500.0,
+        33000.0,
+        15500.0
+      ],
+      "size_m": [
+        6.0,
+        4.0
+      ],
+      "area_m2": 24.0,
+      "N_max": 5,
+      "RM": 2,
+      "sockets": 2,
+      "ports": 4
+    },
+    {
+      "id": "toilet",
+      "name": "Санузел",
+      "kind": "service",
+      "is_workroom": false,
+      "rect_mm": [
+        33000.0,
+        11500.0,
+        36000.0,
+        15500.0
+      ],
+      "size_m": [
+        3.0,
+        4.0
+      ],
+      "area_m2": 12.0,
+      "N_max": 0,
+      "RM": 0,
+      "sockets": 0,
+      "ports": 0
+    },
+    {
+      "id": "office_9",
+      "name": "Кабинет 9",
+      "kind": "room",
+      "is_workroom": true,
+      "rect_mm": [
+        0.0,
+        4500.0,
+        9000.0,
+        10500.0
+      ],
+      "size_m": [
+        9.0,
+        6.0
+      ],
+      "area_m2": 54.0,
+      "N_max": 12,
+      "RM": 6,
+      "sockets": 6,
+      "ports": 12
+    },
+    {
+      "id": "office_10",
+      "name": "Кабинет 10",
+      "kind": "room",
+      "is_workroom": true,
+      "rect_mm": [
+        0.0,
+        0.0,
+        6000.0,
+        4500.0
+      ],
+      "size_m": [
+        6.0,
+        4.5
+      ],
+      "area_m2": 27.0,
+      "N_max": 6,
+      "RM": 3,
+      "sockets": 3,
+      "ports": 6
+    },
+    {
+      "id": "hall_a",
+      "name": "Холл",
+      "kind": "hall",
+      "is_workroom": false,
+      "rect_mm": [
+        0.0,
+        10500.0,
+        9000.0,
+        22500.0
+      ],
+      "size_m": [
+        9.0,
+        12.0
+      ],
+      "area_m2": 108.0,
+      "N_max": 0,
+      "RM": 0,
+      "sockets": 0,
+      "ports": 0
+    },
+    {
+      "id": "hall_bottom",
+      "name": "Холл",
+      "kind": "hall",
+      "is_workroom": false,
+      "rect_mm": [
+        6000.0,
+        0.0,
+        9000.0,
+        4500.0
+      ],
+      "size_m": [
+        3.0,
+        4.5
+      ],
+      "area_m2": 13.5,
+      "N_max": 0,
+      "RM": 0,
+      "sockets": 0,
+      "ports": 0
+    },
+    {
+      "id": "hall_b",
+      "name": "Холл",
+      "kind": "hall",
+      "is_workroom": false,
+      "rect_mm": [
+        9000.0,
+        0.0,
+        10000.0,
+        22500.0
+      ],
+      "size_m": [
+        1.0,
+        22.5
+      ],
+      "area_m2": 22.5,
+      "N_max": 0,
+      "RM": 0,
+      "sockets": 0,
+      "ports": 0
+    },
+    {
+      "id": "hall_c",
+      "name": "Холл",
+      "kind": "hall",
+      "is_workroom": false,
+      "rect_mm": [
+        10000.0,
+        0.0,
+        18000.0,
+        23500.0
+      ],
+      "size_m": [
+        8.0,
+        23.5
+      ],
+      "area_m2": 188.0,
+      "N_max": 0,
+      "RM": 0,
+      "sockets": 0,
+      "ports": 0
+    },
+    {
+      "id": "hall_d",
+      "name": "Холл",
+      "kind": "hall",
+      "is_workroom": false,
+      "rect_mm": [
+        18000.0,
+        0.0,
+        21000.0,
+        30000.0
+      ],
+      "size_m": [
+        3.0,
+        30.0
+      ],
+      "area_m2": 90.0,
+      "N_max": 0,
+      "RM": 0,
+      "sockets": 0,
+      "ports": 0
+    },
+    {
+      "id": "hall_e",
+      "name": "Холл",
+      "kind": "hall",
+      "is_workroom": false,
+      "rect_mm": [
+        21000.0,
+        15500.0,
+        36000.0,
+        30000.0
+      ],
+      "size_m": [
+        15.0,
+        14.5
+      ],
+      "area_m2": 217.5,
+      "N_max": 0,
+      "RM": 0,
+      "sockets": 0,
+      "ports": 0
+    },
+    {
+      "id": "hall_f",
+      "name": "Холл",
+      "kind": "hall",
+      "is_workroom": false,
+      "rect_mm": [
+        36000.0,
+        11500.0,
+        42000.0,
+        30000.0
+      ],
+      "size_m": [
+        6.0,
+        18.5
+      ],
+      "area_m2": 111.0,
+      "N_max": 0,
+      "RM": 0,
+      "sockets": 0,
+      "ports": 0
+    }
+  ],
+  "totals": {
+    "rooms_count": 14,
+    "workrooms_count": 6,
+    "total_area_m2": 1018.5,
+    "workroom_area_m2": 256.0,
+    "N_max_total": 55,
+    "RM_total": 26,
+    "sockets_total": 26,
+    "ports_total": 52
+  },
+  "stair": {
+    "required_steps": 24,
+    "total_steps": 24,
+    "steps_per_flight": 12,
+    "actual_riser_mm": 145.8,
+    "actual_tread_mm": 200.0,
+    "direction": "vertical"
+  },
+  "elevator": {
+    "rect_mm": [
+      38548.0,
+      16500.0,
+      41548.0,
+      19500.0
+    ],
+    "door_side": "left",
+    "door_width_mm": 900.0
+  },
+  "metadata": {
+    "assumptions": [
+      "8 этаж, вариант 18: кабинеты 1, 2, 7, 8, 9, 10 и туалет; кабинетов 3-6 нет, остальное — open-space.",
+      "Г-образный контур 42 x 30: вырез x 21000..42000, y 0..11500.",
+      "Стены 300 мм (наружные и перегородки).",
+      "Правое крыло прижато к вырезу: 808 x 21..27, 807 x 27..33, туалет x 33..36; низ крыла y = 11500.",
+      "Верхний ряд: 801 (10 x 7,5) и 802 (8 x 6,5) слева.",
+      "Слева внизу: 809 (9 x 6) над 810 (6 x 4,5).",
+      "Холл собран из прямоугольников с group=corridor, внутренних перегородок в нём нет.",
+      "Проёмы — по эскизу 8 этажа, на слое «Окна_и_двери», ширина 1 м.",
+      "Нумерация помещений: этаж + номер кабинета -> 801, 802, 807, 808, 809, 810; туалет — «Туалет»."
+    ]
+  }
+}

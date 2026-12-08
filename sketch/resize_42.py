@@ -1,9 +1,9 @@
 import json
 
 F = 42000.0 / 39000.0
-CFG = r'D:\YesThisAPapka\opencode\minecraft-blueprint\kompass3d-plan-builder-main\sketch\floor_10_sketch.json'
-STAIR = r'C:\Users\vlad\AppData\Local\Temp\opencode\stair_layer.json'
-OUT = r'D:\YesThisAPapka\opencode\minecraft-blueprint\kompass3d-plan-builder-main\sketch\stair_layer.json'
+CFG = r'D:\work\minecraft-blueprint\sketch\floor_10_sketch.json'
+STAIR = r'C:\Users\user\AppData\Local\Temp\opencode\stair_layer.json'
+OUT = r'D:\work\minecraft-blueprint\sketch\stair_layer.json'
 
 cfg = json.load(open(CFG, encoding='utf-8'))
 for r in cfg['rooms']:

@@ -13,9 +13,9 @@
     "title": "План 10 этажа"
   },
   "walls": {
-    "external": 250,
-    "partition": 250,
-    "door_width": 900
+    "external": 300,
+    "partition": 300,
+    "door_width": 1000
   },
   "workplace": {
     "area_per_workplace_m2": 4.5,
@@ -44,7 +44,7 @@
       "rect": [
         0,
         23000,
-        11846,
+        11000,
         30000
       ],
       "is_workroom": true
@@ -55,9 +55,9 @@
       "number": "1002",
       "kind": "room",
       "rect": [
-        11846,
+        11000,
         24000,
-        21538,
+        20000,
         30000
       ],
       "is_workroom": true
@@ -68,9 +68,9 @@
       "number": "1003",
       "kind": "room",
       "rect": [
-        21538,
+        20000,
         24500,
-        30154,
+        28000,
         30000
       ],
       "is_workroom": true
@@ -81,9 +81,9 @@
       "number": "1004",
       "kind": "room",
       "rect": [
-        30154,
+        28000,
         25000,
-        37692,
+        35000,
         30000
       ],
       "is_workroom": true
@@ -94,9 +94,9 @@
       "number": "1005",
       "kind": "room",
       "rect": [
-        37692,
+        35000,
         25000,
-        42000,
+        39000,
         30000
       ],
       "is_workroom": true
@@ -109,7 +109,7 @@
       "rect": [
         0,
         0,
-        8615,
+        8000,
         5500
       ],
       "is_workroom": true
@@ -122,7 +122,7 @@
       "rect": [
         0,
         5500,
-        8615,
+        8000,
         11000
       ],
       "is_workroom": true
@@ -133,10 +133,10 @@
       "number": "1008",
       "kind": "room",
       "rect": [
-        25846,
-        7500,
-        30154,
-        12000
+        27000,
+        11500,
+        31000,
+        16000
       ],
       "is_workroom": true
     },
@@ -146,10 +146,10 @@
       "number": "1007",
       "kind": "room",
       "rect": [
-        30154,
-        7500,
-        34462,
-        12000
+        31000,
+        11500,
+        35000,
+        16000
       ],
       "is_workroom": true
     },
@@ -159,10 +159,10 @@
       "number": "1006",
       "kind": "room",
       "rect": [
-        34462,
-        7500,
-        38769,
-        12000
+        35000,
+        11500,
+        39000,
+        16000
       ],
       "is_workroom": true
     },
@@ -174,81 +174,105 @@
         "Туалет"
       ],
       "rect": [
-        38769,
-        7500,
+        39000,
+        11500,
         42000,
-        11500
+        15500
       ],
       "is_workroom": false
     },
     {
-      "id": "hall_leg",
-      "name": "Холл",
-      "kind": "hall",
-      "group": "corridor",
-      "rect": [
-        8615,
-        0,
-        22077,
-        7500
-      ]
-    },
-    {
-      "id": "hall_sw",
-      "name": "Холл",
-      "kind": "hall",
-      "group": "corridor",
-      "rect": [
-        8615,
-        7500,
-        25846,
-        11000
-      ]
-    },
-    {
-      "id": "hall_mid",
+      "id": "hall_left",
       "name": "Холл",
       "kind": "hall",
       "group": "corridor",
       "rect": [
         0,
         11000,
-        25846,
+        8000,
         23000
       ]
     },
     {
-      "id": "hall_under_2",
+      "id": "hall_a",
       "name": "Холл",
       "kind": "hall",
       "group": "corridor",
       "rect": [
-        11846,
-        23000,
-        21538,
+        8000,
+        0,
+        11000,
+        23000
+      ]
+    },
+    {
+      "id": "hall_b",
+      "name": "Холл",
+      "kind": "hall",
+      "group": "corridor",
+      "rect": [
+        11000,
+        0,
+        20000,
         24000
       ]
     },
     {
-      "id": "hall_under_3",
+      "id": "hall_c",
       "name": "Холл",
       "kind": "hall",
       "group": "corridor",
       "rect": [
-        21538,
-        23000,
-        30154,
+        20000,
+        0,
+        21000,
         24500
       ]
     },
     {
-      "id": "hall_under_45",
+      "id": "hall_d",
       "name": "Холл",
       "kind": "hall",
       "group": "corridor",
       "rect": [
-        30154,
-        23000,
+        21000,
+        11500,
+        27000,
+        24500
+      ]
+    },
+    {
+      "id": "hall_e",
+      "name": "Холл",
+      "kind": "hall",
+      "group": "corridor",
+      "rect": [
+        27000,
+        16000,
+        28000,
+        24500
+      ]
+    },
+    {
+      "id": "hall_f",
+      "name": "Холл",
+      "kind": "hall",
+      "group": "corridor",
+      "rect": [
+        28000,
+        16000,
+        39000,
+        25000
+      ]
+    },
+    {
+      "id": "hall_g",
+      "name": "Холл",
+      "kind": "hall",
+      "group": "corridor",
+      "rect": [
+        39000,
+        15500,
         42000,
         25000
       ]
@@ -259,22 +283,10 @@
       "kind": "hall",
       "group": "corridor",
       "rect": [
-        25846,
-        12000,
+        39000,
+        25000,
         42000,
-        23000
-      ]
-    },
-    {
-      "id": "hall_ne_toilet",
-      "name": "Холл",
-      "kind": "hall",
-      "group": "corridor",
-      "rect": [
-        38769,
-        11500,
-        42000,
-        12000
+        30000
       ]
     }
   ],
@@ -283,8 +295,8 @@
       "id": "door_1001",
       "wall": "h",
       "coord": 23000,
-      "start": 6472.555600000001,
-      "end": 7472.555600000001,
+      "start": 5974.6,
+      "end": 6974.6,
       "kind": "door",
       "hinge": "start",
       "side": "up"
@@ -293,8 +305,8 @@
       "id": "door_1002",
       "wall": "h",
       "coord": 24000,
-      "start": 16192.0,
-      "end": 17192.0,
+      "start": 15000.0,
+      "end": 16000.0,
       "kind": "door",
       "hinge": "start",
       "side": "up"
@@ -303,8 +315,8 @@
       "id": "door_1003",
       "wall": "h",
       "coord": 24500,
-      "start": 25346.0,
-      "end": 26346.0,
+      "start": 23500.0,
+      "end": 24500.0,
       "kind": "door",
       "hinge": "start",
       "side": "up"
@@ -313,8 +325,8 @@
       "id": "door_1004",
       "wall": "h",
       "coord": 25000,
-      "start": 33423.0,
-      "end": 34423.0,
+      "start": 31000.0,
+      "end": 32000.0,
       "kind": "door",
       "hinge": "start",
       "side": "up"
@@ -323,8 +335,8 @@
       "id": "door_1005",
       "wall": "h",
       "coord": 25000,
-      "start": 39346.0,
-      "end": 40346.0,
+      "start": 36500.0,
+      "end": 37500.0,
       "kind": "door",
       "hinge": "start",
       "side": "up"
@@ -332,9 +344,9 @@
     {
       "id": "door_1008",
       "wall": "h",
-      "coord": 12000,
-      "start": 27500.0,
-      "end": 28500.0,
+      "coord": 16000,
+      "start": 28500.0,
+      "end": 29500.0,
       "kind": "door",
       "hinge": "start",
       "side": "down"
@@ -342,9 +354,9 @@
     {
       "id": "door_1007",
       "wall": "h",
-      "coord": 12000,
-      "start": 31808.0,
-      "end": 32808.0,
+      "coord": 16000,
+      "start": 32500.0,
+      "end": 33500.0,
       "kind": "door",
       "hinge": "start",
       "side": "down"
@@ -352,9 +364,9 @@
     {
       "id": "door_1006",
       "wall": "h",
-      "coord": 12000,
-      "start": 36115.5,
-      "end": 37115.5,
+      "coord": 16000,
+      "start": 36500.0,
+      "end": 37500.0,
       "kind": "door",
       "hinge": "start",
       "side": "down"
@@ -362,9 +374,9 @@
     {
       "id": "door_toilet",
       "wall": "h",
-      "coord": 11500,
-      "start": 39884.5,
-      "end": 40884.5,
+      "coord": 15500,
+      "start": 40000.0,
+      "end": 41000.0,
       "kind": "door",
       "hinge": "start",
       "side": "down"
@@ -372,7 +384,7 @@
     {
       "id": "door_1009",
       "wall": "v",
-      "coord": 8615,
+      "coord": 8000,
       "start": 8036.549999999999,
       "end": 9036.55,
       "kind": "door",
@@ -382,7 +394,7 @@
     {
       "id": "door_1010",
       "wall": "v",
-      "coord": 8615,
+      "coord": 8000,
       "start": 2557.45,
       "end": 3557.45,
       "kind": "door",
@@ -393,72 +405,72 @@
       "id": "window_01",
       "wall": "h",
       "coord": 30000.0,
-      "start": 2275.5178,
-      "end": 3275.5178,
+      "start": 2077.3,
+      "end": 3077.3,
       "kind": "window"
     },
     {
       "id": "window_02",
       "wall": "h",
       "coord": 30000.0,
-      "start": 10668.4088,
-      "end": 11668.4088,
+      "start": 9870.8,
+      "end": 10870.8,
       "kind": "window"
     },
     {
       "id": "window_03",
       "wall": "h",
       "coord": 30000.0,
-      "start": 13151.6196,
-      "end": 14151.6196,
+      "start": 12176.7,
+      "end": 13176.7,
       "kind": "window"
     },
     {
       "id": "window_04",
       "wall": "h",
       "coord": 30000.0,
-      "start": 19232.380400000002,
-      "end": 20232.380400000002,
+      "start": 17823.3,
+      "end": 18823.3,
       "kind": "window"
     },
     {
       "id": "window_05",
       "wall": "h",
       "coord": 30000.0,
-      "start": 22255.4408,
-      "end": 23255.4408,
+      "start": 20630.4,
+      "end": 21630.4,
       "kind": "window"
     },
     {
       "id": "window_06",
       "wall": "h",
       "coord": 30000.0,
-      "start": 28436.5592,
-      "end": 29436.5592,
+      "start": 26369.6,
+      "end": 27369.6,
       "kind": "window"
     },
     {
       "id": "window_07",
       "wall": "h",
       "coord": 30000.0,
-      "start": 30897.0162,
-      "end": 31897.0162,
+      "start": 28654.3,
+      "end": 29654.3,
       "kind": "window"
     },
     {
       "id": "window_08",
       "wall": "h",
       "coord": 30000.0,
-      "start": 35948.9838,
-      "end": 36948.9838,
+      "start": 33345.7,
+      "end": 34345.7,
       "kind": "window"
     },
     {
       "id": "window_09",
       "wall": "h",
       "coord": 30000.0,
-      "start": 39346.0,
-      "end": 40346.0,
+      "start": 36500.0,
+      "end": 37500.0,
       "kind": "window"
     },
     {
@@ -495,50 +507,42 @@
     },
     {
       "id": "window_14",
-      "wall": "v",
-      "coord": 42000.0,
-      "start": 26980.5,
-      "end": 27980.5,
+      "wall": "h",
+      "coord": 11500.0,
+      "start": 36500.0,
+      "end": 37500.0,
       "kind": "window"
     },
     {
       "id": "window_15",
       "wall": "h",
-      "coord": 7500.0,
-      "start": 36115.5,
-      "end": 37115.5,
+      "coord": 11500.0,
+      "start": 32500.0,
+      "end": 33500.0,
       "kind": "window"
     },
     {
       "id": "window_16",
       "wall": "h",
-      "coord": 7500.0,
-      "start": 31808.0,
-      "end": 32808.0,
+      "coord": 11500.0,
+      "start": 28500.0,
+      "end": 29500.0,
       "kind": "window"
     },
     {
       "id": "window_17",
       "wall": "h",
-      "coord": 7500.0,
-      "start": 27500.0,
-      "end": 28500.0,
-      "kind": "window"
-    },
-    {
-      "id": "window_18",
-      "wall": "h",
       "coord": 0.0,
-      "start": 4140.039,
-      "end": 5140.039,
+      "start": 3808.8,
+      "end": 4808.8,
       "kind": "window"
     }
   ],
   "stair_lift": {
     "stair": {
       "rect": [
-        16154,
-        500,
+        17100,
+        1700,
         21000,
         6500
       ],
@@ -547,14 +551,14 @@
       "well": 0,
       "landing_depth": 1200,
       "riser_height": 150,
-      "tread_depth": 300,
+      "tread_depth": 200,
       "draw_arrows": true
     },
     "elevator": {
       "rect": [
-        38231,
+        38548,
         16500,
-        41865,
+        41548,
         19500
       ],
       "door_side": "left",
@@ -563,10 +567,13 @@
   },
   "metadata": {
     "assumptions": [
-      "Г-образная форма: правое крыло x 0..42000, y 7500..30000; левая нога x 0..22077, y 0..7500.",
-      "Габарит 42000 x 30000 мм (42 x 30 м).",
+      "Г-образный контур: вырез x 21000..42000, y 0..11500 (низ правого крыла как на 13 этаже).",
+      "Габарит по осям 42000 x 30000 мм (42 x 30 м).",
+      "Стены 300 мм (наружные и перегородки).",
+      "Верхний ряд 1001..1005: 11+9+8+7+4 = 39 м; 3 м — холл справа от каб. 5.",
+      "Правое крыло: 1008, 1007, 1006, туалет; кабинеты стоят на наружной стене y = 11500.",
       "Холл собран из прямоугольников с group=corridor, внутренних перегородок в нём нет.",
-      "Двери и окна — по эскизу, на слое «Окна_и_двери»."
+      "Двери и окна — по эскизу, на слое «Окна_и_двери», ширина 1 м."
     ]
   }
 }
